@@ -1,26 +1,308 @@
 @import "tailwindcss";
 
+/* Desktop "pinned" layouts (e.g. the Industries dial): wider than 900px and at least 600px tall */
+@custom-variant pinned (@media (min-width: 901px) and (min-height: 600px));
+/* Phones and tablets tall enough for the pinned industries section with a straight tick track */
+@custom-variant stacked (@media (max-width: 900px) and (min-height: 640px));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0f172a;
+  --blue: #2563eb;
+  --orange: #f97316;
+  --light: #f8fafc;
+  --gray: #475569;
+
+  --background: var(--light);
+  --foreground: var(--navy);
+  --muted: var(--gray);
+  --accent: var(--blue);
+  --accent-2: var(--orange);
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --card-dark: #1b2236;  /* cards on navy */
+  --soft: #a9b3c7;       /* grey-blue text on navy */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-card: var(--card);
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
+  --color-light: var(--light);
+  --color-gray: var(--gray);
+  --color-border: var(--border);
+  --color-card-dark: var(--card-dark);
+  --color-soft: var(--soft);
+  --font-sans: var(--font-lato);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Usage: 60% light/white, 30% navy + blue, 10% orange.
+   Readable pairs: white on navy, white on blue, navy on orange, gray on light. */
+
+@layer components {
+  /* Main action ("Contact us", "Get a quote"): orange with navy text, never white */
+  .btn-primary {
+    display: inline-block;
+    border-radius: 0.5rem;
+    background: var(--orange);
+    color: var(--navy);
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+  .btn-primary:hover { background: #fb8a3c; }
+
+  /* Secondary action: blue with white text */
+  .btn-secondary {
+    display: inline-block;
+    border-radius: 0.5rem;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+  .btn-secondary:hover { background: #1d4ed8; }
+
+  /* Navy hero band with a soft blue glow; text on it is white, never gray or blue */
+  .hero {
+    background:
+      radial-gradient(60% 60% at 50% 0%, rgba(37, 99, 235, 0.35), transparent 70%),
+      var(--navy);
+    color: #ffffff;
+  }
+
+  /* Services heading: navy text with one orange and one blue band moving through the letters.
+     The gradient tile is 200% wide and starts and ends on navy; moving it by exactly one tile
+     (200% -> 0) makes each loop land where the last began, so there is no visible jump. */
+  .heading-shimmer {
+    color: var(--navy);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .heading-shimmer {
+      background-image: linear-gradient(
+        90deg,
+        var(--navy) 0 20%,
+        var(--orange) 30%,
+        var(--navy) 40% 60%,
+        var(--blue) 70%,
+        var(--navy) 80%
+      );
+      background-size: 200% 100%;
+      background-repeat: repeat-x;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: heading-shimmer 6s linear infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .heading-shimmer {
+      animation: none;
+      background-image: none;
+      color: var(--navy);
+    }
+  }
+
+  /* "Explore more →": the arrow slides right on hover/focus. transform doesn't affect layout. */
+  .explore-link .explore-arrow {
+    display: inline-block;
+    color: var(--orange);
+    transition: transform 250ms ease;
+  }
+  .explore-link:hover .explore-arrow,
+  .explore-link:focus-visible .explore-arrow,
+  .group:hover > * .explore-link .explore-arrow,
+  .group:focus-within > * .explore-link .explore-arrow {
+    transform: translateX(8px);
+  }
+}
+
+
+@keyframes heading-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Motion. Everything here switches off for people who ask the
+   system for reduced motion (block at the end).
+   ───────────────────────────────────────────────────────────── */
+
+/* Scroll reveal: <Reveal> adds .is-visible when the block enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Chart bars and diagram lines grow from the left once their <Reveal> is visible.
+   Set --i on each bar to stagger them. */
+.grow-x {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms + 200ms);
+}
+.is-visible .grow-x { transform: scaleX(1); }
+.grow-y {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms;
+}
+.is-visible .grow-y { transform: scaleY(1); }
+
+/* Soft glowing shapes drifting behind hero text; faint grid; white-to-orange title text */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: blob-drift 16s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+}
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, #93c5fd 45%, var(--orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Endless horizontal strip (the list is rendered twice, so -50% loops seamlessly) */
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Moving dashes on diagram connectors, showing the direction data flows */
+.flow-line {
+  background-image: linear-gradient(90deg, var(--blue) 50%, transparent 50%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+  animation: flow 0.8s linear infinite;
+}
+.flow-line-y {
+  background-image: linear-gradient(180deg, var(--blue) 50%, transparent 50%);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  animation: flow-y 0.8s linear infinite;
+}
+@keyframes flow { to { background-position: 12px center; } }
+@keyframes flow-y { to { background-position: center 12px; } }
+
+/* Slowly turning dashed ring */
+.spin-slow { animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Expanding ring behind numbered process steps */
+.ping-ring { animation: ping-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Cards lift on hover */
+.card-lift { transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.35);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .grow-x, .grow-y { opacity: 1; transform: none; transition: none; }
+  .blob, .marquee-track, .flow-line, .flow-line-y, .spin-slow, .ping-ring { animation: none; }
+  .card-lift:hover { transform: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Industries dial (home page, src/components/IndustriesDial*.tsx)
+   Scroll only picks the active industry; these transitions do the movement.
+   ───────────────────────────────────────────────────────────── */
+.ind-ease {
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crossfading photos and cards stacked in one grid cell */
+.ind-photo { transition-property: opacity; }
+.ind-card { transition-property: opacity, transform; transform: translateY(20px); opacity: 0; pointer-events: none; }
+.ind-card.is-active { transform: none; opacity: 1; pointer-events: auto; }
+
+/* The dial: a large circle whose centre sits far to the left, so only its right edge shows.
+   Its rightmost point is at 75% of the dial column, level with the card. */
+.ind-dial {
+  --r: min(88vh, 720px);
+  position: absolute;
+  top: 50%;
+  left: calc(75% - var(--r));
+  width: 0;
+  height: 0;
+}
+.ind-rotor { position: absolute; inset: 0; transition-property: transform; }
+.ind-tick {
+  --len: 12px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--len);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform-origin: 0 0;
+  transform: rotate(var(--a)) translate(calc(var(--r) - var(--len)), -50%);
+  transition-property: opacity, box-shadow;
+}
+.ind-tick.is-long { --len: 30px; height: 4px; }
+.ind-tick.is-active { box-shadow: 0 0 14px 3px rgba(249, 115, 22, 0.55); }
+
+/* Site header: white by default; see-through with white text over a dark banner at the top of the page.
+   Hover, keyboard focus or an open phone menu bring the white back. */
+.site-header {
+  background: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 300ms, border-color 300ms, backdrop-filter 300ms;
+}
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) .hdr-ink { color: #fff; }
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) .hdr-line { border-color: rgb(255 255 255 / 0.35); }
+.site-header .hdr-ink { transition: color 300ms; }
+
+/* Phones: a straight row of ticks instead of the dial */
+.ind-htick { position: absolute; top: 50%; width: 3px; height: 12px; border-radius: 2px; background: var(--orange); transform: translate(-50%, -50%); transition-property: opacity, box-shadow; }
+.ind-htick.is-long { width: 4px; height: 28px; }
+.ind-htick.is-active { box-shadow: 0 0 14px 3px rgba(249, 115, 22, 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-ease { transition-duration: 0ms; }
 }
