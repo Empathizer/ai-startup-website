@@ -7,8 +7,9 @@ import Work from "@/components/Work";
 import { AgileFlow } from "@/components/diagrams";
 import { Counter, Reveal } from "@/components/motion";
 import { DataTable, Faqs, SectionHeading, TechMarquee } from "@/components/ui";
-import { engagementModels, technologies } from "@/lib/details";
-import { agile, faqs, industries, serviceMenu, site } from "@/lib/site";
+import { engagementModels, serviceDetails, technologies } from "@/lib/details";
+import { agile, faqs, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
+import { workDetails } from "@/lib/work";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -20,6 +21,12 @@ const faqSchema = {
   })),
 };
 
+// The newest strong projects, listed in the hero (only ones with a detail page).
+const shipped = featuredOrder
+  .map((id) => [...projects, ...products].find((w) => w.id === id))
+  .filter((w): w is NonNullable<typeof w> => Boolean(w && workDetails[w.id]))
+  .slice(0, 5);
+
 const subServiceCount = serviceMenu.reduce((n, s) => n + Math.max(1, s.items.length), 0);
 
 export default function Home() {
@@ -27,51 +34,78 @@ export default function Home() {
     <>
       <JsonLd data={faqSchema} />
 
-      {/* Hero */}
-      <section className="hero relative overflow-hidden">
-        <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <span className="blob -left-32 top-0 h-96 w-96 bg-blue" aria-hidden="true" />
-        <span className="blob -right-24 top-32 h-80 w-80 bg-orange/60 [animation-delay:-5s]" aria-hidden="true" />
-        <span className="blob bottom-0 left-1/3 h-72 w-72 bg-blue/70 [animation-delay:-10s]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-40 text-center sm:pt-48">
+      {/* Hero: plain navy, headline on the left, real recent projects on the right */}
+      <section className="hero relative overflow-hidden" style={{ background: "var(--navy)" }}>
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-36 sm:pt-44 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <Reveal>
-            <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs font-medium uppercase tracking-wider text-white/80">
-              <span className="relative flex h-2 w-2">
-                <span className="ping-ring absolute inline-flex h-full w-full rounded-full bg-orange" aria-hidden="true" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-orange" />
-              </span>
-              Software house · AI · Cloud
-            </p>
-            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tight sm:text-7xl">
-              We build <span className="text-gradient">software that works</span> for your business
+            <p className="text-sm font-semibold text-orange">{site.name} · Software house</p>
+            <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+              We build software that{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                works
+                {/* hand-drawn underline that draws itself in */}
+                <svg className="hero-underline absolute -bottom-2 left-0 h-3 w-full text-orange" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 8 C 50 2, 120 2, 198 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>{" "}
+              for your business.
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80">{site.description}</p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
+              Custom software, web and mobile apps, ecommerce stores and AI, designed, built and looked after by one team. You own all the code.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary px-6 py-3">
                 Start your project
               </Link>
-              <Link href="/services" className="rounded-lg border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10">
+              <Link href="/services" className="rounded-lg border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white/60">
                 Explore services
               </Link>
             </div>
           </Reveal>
-          <Reveal delay={200}>
-            <dl className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 sm:grid-cols-4">
-              {[
-                { label: "Service lines", value: serviceMenu.length, suffix: "" },
-                { label: "Specialist services", value: subServiceCount, suffix: "" },
-                { label: "Industries served", value: industries.length, suffix: "" },
-                { label: "Source code ownership", value: 100, suffix: "%" },
-              ].map((s) => (
-                <div key={s.label} className="flex flex-col-reverse bg-navy/60 px-6 py-6 backdrop-blur">
-                  <dt className="mt-1 text-sm text-white/70">{s.label}</dt>
-                  <dd className="text-3xl font-semibold sm:text-4xl">
-                    <Counter value={s.value} suffix={s.suffix} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
+
+          <Reveal delay={150}>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <p className="text-sm font-semibold text-white">Recently shipped</p>
+                <Link href="/#work" className="text-sm text-white/60 transition hover:text-white">
+                  All work →
+                </Link>
+              </div>
+              <ul>
+                {shipped.map((w, i) => (
+                  <li key={w.id} className="hero-row border-b border-white/10 last:border-b-0" style={{ animationDelay: `${300 + i * 90}ms` }}>
+                    <Link href={`/work/${w.id}`} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.04]">
+                      <span>
+                        <span className="block font-semibold text-white">{w.title}</span>
+                        <span className="block text-sm text-white/55">{w.category}</span>
+                      </span>
+                      <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-orange" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
+        </div>
+
+        <div className="relative border-t border-white/10">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 px-6 sm:grid-cols-4">
+            {[
+              { label: "Service lines", value: serviceMenu.length, suffix: "" },
+              { label: "Specialist services", value: subServiceCount, suffix: "" },
+              { label: "Industries served", value: industries.length, suffix: "" },
+              { label: "Of the code is yours", value: 100, suffix: "%" },
+            ].map((s, i) => (
+              <div key={s.label} className={`flex flex-col-reverse py-7 ${i % 2 ? "border-l border-white/10 pl-6" : ""} ${i > 0 ? "sm:border-l sm:border-white/10 sm:pl-8" : ""}`}>
+                <dt className="mt-1 text-sm text-white/60">{s.label}</dt>
+                <dd className="text-3xl font-bold sm:text-4xl">
+                  <Counter value={s.value} suffix={s.suffix} />
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -104,29 +138,54 @@ export default function Home() {
           {/* Stacking cards on every screen size. Each card sticks under the header, a little lower than
               the one before, and the next card slides up over it; after the last card the whole stack
               scrolls away. On desktop the heading on the left stays pinned while the cards stack. */}
-          <ul className="mt-12 min-[769px]:mt-0 min-[769px]:pl-12 lg:pl-16">
+          <ul className="mt-12 min-w-0 min-[769px]:mt-0 min-[769px]:pl-12 lg:pl-16">
             {serviceMenu.map((s, i) => (
               <li
                 key={s.id}
                 style={{ "--i": i } as React.CSSProperties}
-                className="sticky top-[calc(5.75rem+var(--i)*0.75rem)] mb-6 rounded-2xl border border-border bg-card p-6 shadow-[0_-10px_30px_-12px_rgba(15,23,42,0.25)] min-[769px]:top-[calc(7rem+var(--i)*1rem)] min-[769px]:mb-10 min-[769px]:p-10 min-[769px]:last:mb-0"
+                className="group sticky top-[calc(5.75rem+var(--i)*0.75rem)] mb-6 min-[769px]:top-[calc(7rem+var(--i)*1rem)] min-[769px]:mb-10 min-[769px]:last:mb-0"
               >
-                <Reveal>
-                  <div className="flex items-center gap-4">
-                    <ServiceIcon name={s.icon} />
-                    <h3 className="text-2xl font-semibold tracking-tight text-navy">{s.title}</h3>
-                  </div>
-                  <p className="mt-4 leading-relaxed text-muted">{s.body}</p>
-                  <div className="mt-6 flex justify-end">
-                    <Link
-                      href={s.href}
-                      className="explore-link rounded-sm pr-2 text-sm font-semibold uppercase tracking-[0.14em] text-navy transition-colors hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
-                    >
-                      Explore more<span className="sr-only"> about {s.title}</span>{" "}
-                      <span className="explore-arrow" aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </Reveal>
+                {/* compact card, same height for every service on desktop */}
+                <div className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-[0_-12px_32px_-14px_rgba(15,23,42,0.28)] transition-colors duration-300 hover:border-blue/40 min-h-[345px] max-[359px]:min-h-[380px] min-[769px]:min-h-[310px] min-[769px]:p-8">
+                  {/* accent line that fills on hover */}
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.18] bg-gradient-to-r from-blue to-orange transition-transform duration-500 group-hover:scale-x-100" />
+                  <Reveal className="flex flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-4">
+                      <ServiceIcon
+                        name={s.icon}
+                        size={22}
+                        className="h-11 w-11 shrink-0 rounded-xl bg-blue/10 text-blue transition-colors duration-300 group-hover:bg-blue group-hover:text-white"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-navy transition duration-300 group-hover:rotate-45 group-hover:border-orange group-hover:bg-orange group-hover:text-white"
+                      >
+                        ↗
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-navy min-[769px]:text-2xl">
+                      <Link href={s.href} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
+                        {s.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
+                    {(() => {
+                      // sub-services from the menu, or the service's offerings when the menu lists none
+                      const tags = s.items.length ? s.items.map((x) => x.label) : (serviceDetails[s.id]?.offerings ?? []).map((o) => o.title);
+                      if (!tags.length) return null;
+                      return (
+                        <ul className="mt-auto flex flex-wrap items-center gap-2 pt-4" aria-label={`${s.title} includes`}>
+                          {tags.slice(0, 2).map((t) => (
+                            <li key={t} className="rounded-full bg-blue/[0.07] px-3 py-1 text-xs font-medium text-navy/80">
+                              {t}
+                            </li>
+                          ))}
+                          {tags.length > 2 && <li className="shrink-0 whitespace-nowrap text-xs font-medium text-muted">+{tags.length - 2} more</li>}
+                        </ul>
+                      );
+                    })()}
+                  </Reveal>
+                </div>
               </li>
             ))}
           </ul>
@@ -138,7 +197,6 @@ export default function Home() {
         <IndustriesDial />
       </div>
 
-      {/* Process diagram */}
       <section className="mx-auto max-w-6xl px-6 pt-24">
         <SectionHeading eyebrow="How we work" title="Agile delivery, in two-week sprints" intro="You see working software every two weeks and can change priorities as you learn, instead of waiting months for one big reveal." center />
         <div className="mt-14">

@@ -226,6 +226,12 @@ body {
   80%, 100% { transform: scale(1.7); opacity: 0; }
 }
 
+/* Home hero: the underline under "works" draws in, and the project rows slide in one by one */
+.hero-underline path { stroke-dasharray: 210; stroke-dashoffset: 210; animation: hero-draw 0.9s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes hero-draw { to { stroke-dashoffset: 0; } }
+.hero-row { opacity: 0; animation: hero-row 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes hero-row { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
 /* Cards lift on hover */
 .card-lift { transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
 .card-lift:hover {
@@ -237,6 +243,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal, .grow-x, .grow-y { opacity: 1; transform: none; transition: none; }
   .blob, .marquee-track, .flow-line, .flow-line-y, .spin-slow, .ping-ring { animation: none; }
+  .hero-underline path { animation: none; stroke-dashoffset: 0; }
+  .hero-row { animation: none; opacity: 1; }
   .card-lift:hover { transform: none; }
 }
 
