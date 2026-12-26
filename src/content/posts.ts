@@ -1,40 +1,29 @@
--- Programmers Fleet blog: run this once in Supabase → SQL Editor → New query → Run.
--- It is safe to run again: nothing is created or inserted twice.
+// Blog posts. To add one: copy a block below, change the fields, and push to GitHub;
+// Vercel rebuilds the site and the post appears on /blog (newest date first) and on the home page.
+//
+// - slug:    the web address, /blog/<slug> (lowercase words joined by "-", must be unique)
+// - date:    publish date, YYYY-MM-DD
+// - excerpt: one or two sentences for the cards and Google
+// - cover:   optional image path in /public, e.g. "/blog/my-post.jpg" (a wide 16:9 image looks best)
+// - content: the article in Markdown: ## heading, **bold**, - list, [text](link), ![alt](/blog/image.jpg)
+//            (avoid the ` backtick character inside the text, or write it as \`)
 
--- ── Posts table ──────────────────────────────────────────────────────────────
-create table if not exists public.posts (
-  id           uuid primary key default gen_random_uuid(),
-  slug         text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
-  title        text not null,
-  excerpt      text not null default '',
-  content      text not null default '',   -- Markdown
-  cover_url    text,
-  published    boolean not null default false,
-  published_at timestamptz,
-  created_at   timestamptz not null default now(),
-  updated_at   timestamptz not null default now()
-);
+export type Post = {
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  cover?: string;
+  content: string;
+};
 
-create index if not exists posts_published_idx on public.posts (published, published_at desc);
-
--- Row Level Security on, with no policies: the public API keys can't read or change posts.
--- Only the website's server (using the service role key) can, after checking the admin login.
-alter table public.posts enable row level security;
-revoke all on public.posts from anon, authenticated;
-
--- ── Image storage ────────────────────────────────────────────────────────────
--- Public bucket: anyone can view an image by its URL, but only the server can upload or delete.
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('blog-images', 'blog-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
-on conflict (id) do nothing;
-
--- ── Three starter posts (edit or delete them in /admin) ─────────────────────
-insert into public.posts (slug, title, excerpt, content, published, published_at) values
-(
-  'fixed-price-dedicated-team-or-time-and-materials',
-  'Fixed price, dedicated team or time & materials: how to choose',
-  'The way you pay for software shapes how it gets built. Here is how the three common models work, and which one fits your project.',
-  $md$
+export const posts: Post[] = [
+  {
+    slug: "fixed-price-dedicated-team-or-time-and-materials",
+    title: "Fixed price, dedicated team or time & materials: how to choose",
+    date: "2026-12-12",
+    excerpt: "The way you pay for software shapes how it gets built. Here is how the three common models work, and which one fits your project.",
+    content: `
 Before a single line of code is written, one decision quietly shapes the whole project: **how you pay for it**. Most software houses offer three models. None is better in general; each fits a different kind of project.
 
 ## Fixed price
@@ -81,14 +70,14 @@ You pay for the hours actually worked, and the scope can change at any time.
 Many projects also combine them: a fixed-price discovery phase to pin down the scope, then a dedicated team or time & materials for the build.
 
 Not sure which one fits? [Tell us about your project](/contact) and we will recommend a model, with the reasons.
-$md$,
-  true, now() - interval '14 days'
-),
-(
-  'what-your-mvp-actually-needs',
-  'What your MVP actually needs (and what can wait)',
-  'An MVP is not a smaller version of the final product. It is the fastest way to learn whether people want it. Here is how to cut it down without cutting corners.',
-  $md$
+`,
+  },
+  {
+    slug: "what-your-mvp-actually-needs",
+    title: "What your MVP actually needs (and what can wait)",
+    date: "2026-12-19",
+    excerpt: "An MVP is not a smaller version of the final product. It is the fastest way to learn whether people want it. Here is how to cut it down without cutting corners.",
+    content: `
 A minimum viable product is often misunderstood as "the full product, but cheaper". It is something different: **the smallest thing you can put in front of real users to learn whether your idea works**.
 
 That changes what belongs in it.
@@ -126,14 +115,14 @@ Small does not mean messy. Keep the code clean, use a sensible structure and wri
 Plan a short cycle: release, watch how people use it, talk to them, then decide what to build next. The goal of version one is not to be finished; it is to tell you what version two should be.
 
 If you have an idea and want help deciding what goes into the first version, [get in touch](/contact).
-$md$,
-  true, now() - interval '7 days'
-),
-(
-  'keeping-software-secure-after-launch',
-  'Keeping your software secure after launch: a practical checklist',
-  'Launch day is not the finish line for security. These are the habits that keep a live app and its users'' data safe over time.',
-  $md$
+`,
+  },
+  {
+    slug: "keeping-software-secure-after-launch",
+    title: "Keeping your software secure after launch: a practical checklist",
+    date: "2026-12-26",
+    excerpt: "Launch day is not the finish line for security. These are the habits that keep a live app and its users' data safe over time.",
+    content: `
 Most security problems don't come from clever attacks on launch day. They come from **small things left unattended for months**: an old library, a forgotten admin account, a backup nobody tested.
 
 Here is a practical checklist for software that is already live.
@@ -178,7 +167,6 @@ Write down, in one page, what to do if something goes wrong: who to call, how to
 Security is easier as a habit than as a project. A short monthly check (updates, access list, backups, logs) catches most problems early.
 
 If you would like a team to look after this for you, see our [support and maintenance service](/services/support-maintenance).
-$md$,
-  true, now()
-)
-on conflict (slug) do nothing;
+`,
+  },
+];

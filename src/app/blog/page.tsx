@@ -3,7 +3,7 @@ import CTA from "@/components/CTA";
 import PostCard from "@/components/PostCard";
 import { Reveal } from "@/components/motion";
 import { PageHero } from "@/components/ui";
-import { getPublishedPosts } from "@/lib/blog";
+import { getPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default async function BlogPage() {
-  const posts = await getPublishedPosts();
+export default function BlogPage() {
+  const posts = getPosts();
   return (
     <>
       <PageHero
@@ -31,7 +31,7 @@ export default async function BlogPage() {
         ) : (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (
-              <li key={p.id}>
+              <li key={p.slug}>
                 <Reveal delay={(i % 3) * 80} className="h-full">
                   <PostCard post={p} priority={i < 3} />
                 </Reveal>

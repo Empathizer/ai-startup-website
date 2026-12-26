@@ -7,7 +7,7 @@ import Work from "@/components/Work";
 import { AgileFlow } from "@/components/diagrams";
 import { Counter, Reveal } from "@/components/motion";
 import { SectionHeading, TechMarquee } from "@/components/ui";
-import { getPublishedPosts } from "@/lib/blog";
+import { getPosts } from "@/lib/blog";
 import { serviceDetails, technologies } from "@/lib/details";
 import { agile, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
 import { workDetails } from "@/lib/work";
@@ -212,9 +212,9 @@ export default function Home() {
   );
 }
 
-/** The 3 newest published blog posts; hidden until the first post is published. */
-async function LatestPosts() {
-  const posts = await getPublishedPosts(3);
+/** The 3 newest blog posts; hidden when there are none. */
+function LatestPosts() {
+  const posts = getPosts(3);
   if (posts.length === 0) return null;
   return (
     <section aria-labelledby="blog-heading" className="mx-auto max-w-6xl px-6 pt-24">
@@ -231,7 +231,7 @@ async function LatestPosts() {
       </div>
       <ul className="mt-10 grid gap-6 md:grid-cols-3">
         {posts.map((p, i) => (
-          <li key={p.id}>
+          <li key={p.slug}>
             <Reveal delay={i * 90} className="h-full">
               <PostCard post={p} />
             </Reveal>

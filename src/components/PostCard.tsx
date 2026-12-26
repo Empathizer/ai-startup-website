@@ -1,18 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { PostSummary } from "@/lib/blog";
+import type { Post } from "@/lib/blog";
 
-export const formatDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+export const formatDate = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Blog card used on the home page and /blog. The whole card is one link. */
-export default function PostCard({ post, priority = false }: { post: PostSummary; priority?: boolean }) {
+export default function PostCard({ post, priority = false }: { post: Post; priority?: boolean }) {
   return (
     <article className="card-lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="relative aspect-[16/9] overflow-hidden bg-navy">
-        {post.cover_url ? (
+        {post.cover ? (
           <Image
-            src={post.cover_url}
+            src={post.cover}
             alt=""
             fill
             priority={priority}
@@ -34,11 +33,9 @@ export default function PostCard({ post, priority = false }: { post: PostSummary
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        {post.published_at && (
-          <time dateTime={post.published_at} className="text-xs font-semibold uppercase tracking-[0.14em] text-blue">
-            {formatDate(post.published_at)}
-          </time>
-        )}
+        <time dateTime={post.date} className="text-xs font-semibold uppercase tracking-[0.14em] text-blue">
+          {formatDate(post.date)}
+        </time>
         <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-navy group-hover:text-blue">
           <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-blue">
             {post.title}
