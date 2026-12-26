@@ -1,25 +1,16 @@
 import Link from "next/link";
 import CTA from "@/components/CTA";
-import JsonLd from "@/components/JsonLd";
 import IndustriesDial from "@/components/IndustriesDial";
+import PostCard from "@/components/PostCard";
 import ServiceIcon from "@/components/ServiceIcon";
 import Work from "@/components/Work";
 import { AgileFlow } from "@/components/diagrams";
 import { Counter, Reveal } from "@/components/motion";
-import { Faqs, SectionHeading, TechMarquee } from "@/components/ui";
+import { SectionHeading, TechMarquee } from "@/components/ui";
+import { getPublishedPosts } from "@/lib/blog";
 import { serviceDetails, technologies } from "@/lib/details";
-import { agile, faqs, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
+import { agile, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
 import { workDetails } from "@/lib/work";
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
 
 // The newest strong projects, listed in the hero (only ones with a detail page).
 const shipped = featuredOrder
@@ -32,8 +23,6 @@ const subServiceCount = serviceMenu.reduce((n, s) => n + Math.max(1, s.items.len
 export default function Home() {
   return (
     <>
-      <JsonLd data={faqSchema} />
-
       {/* Hero: plain navy, headline on the left, real recent projects on the right */}
       <section className="hero relative overflow-hidden" style={{ background: "var(--navy)" }}>
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-36 sm:pt-44 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
@@ -216,15 +205,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-6 pt-24">
-        <SectionHeading eyebrow="FAQ" title="Frequently asked questions" center />
-        <div className="mt-10">
-          <Faqs faqs={faqs} />
-        </div>
-      </section>
+      <LatestPosts />
 
       <CTA />
     </>
+  );
+}
+
+/** The 3 newest published blog posts; hidden until the first post is published. */
+async function LatestPosts() {
+  const posts = await getPublishedPosts(3);
+  if (posts.length === 0) return null;
+  return (
+    <section aria-labelledby="blog-heading" className="mx-auto max-w-6xl px-6 pt-24">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue">From the blog</p>
+          <h2 id="blog-heading" className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+            Latest articles
+          </h2>
+        </div>
+        <Link href="/blog" className="btn-secondary px-6 py-3">
+          All articles
+        </Link>
+      </div>
+      <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        {posts.map((p, i) => (
+          <li key={p.id}>
+            <Reveal delay={i * 90} className="h-full">
+              <PostCard post={p} />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
