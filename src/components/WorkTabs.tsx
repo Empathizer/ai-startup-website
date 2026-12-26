@@ -15,9 +15,10 @@ import type { WorkItem } from "@/lib/site";
 
 export type WorkCard = WorkItem & { photo: string | null; page: string | null };
 
-function Card({ w, i }: { w: WorkCard; i: number }) {
+function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean }) {
   return (
-    <li data-in="true" style={{ "--d": `${Math.min(i, 3) * 110}ms` } as React.CSSProperties} className="work-slide card-lift group relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]">
+    // the copy used for the endless loop is hidden from screen readers and keyboard
+    <li data-in="true" aria-hidden={clone || undefined} inert={clone || undefined} style={{ "--d": `${Math.min(i, 3) * 110}ms` } as React.CSSProperties} className="work-slide card-lift group relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]">
       <div className="relative aspect-[16/10] overflow-hidden">
         {w.photo ? (
           <Image
@@ -155,31 +156,60 @@ export default function WorkTabs({
   const [current, setCurrent] = useState(0);
   const base = useId();
   const track = useRef<HTMLUListElement>(null);
-  const [pos, setPos] = useState({
-    prev: false,
-    next: true,
-    progress: 0,
-    view: 1,
-  });
+  const [pos, setPos] = useState({ progress: 0, view: 1 });
+  const items = tabs[current]?.items ?? [];
+  // The cards are rendered more than once so the slider can run on endlessly to the right:
+  // once it reaches the first copy it jumps back by exactly one set, which looks identical.
+  const copies = items.length >= 4 ? 2 : 3;
 
-  // where the slider is: can it move back/forward, and how far along it is
+  // width of one full set of cards (distance from a card to the same card in the next copy)
+  const setWidth = useCallback(() => {
+    const el = track.current;
+    const kids = el?.children;
+    if (!el || !kids || kids.length <= items.length) return 0;
+    return (kids[items.length] as HTMLElement).offsetLeft - (kids[0] as HTMLElement).offsetLeft;
+  }, [items.length]);
+
+  // move instantly (no smooth scroll, no snapping) for the invisible loop jump
+  const jump = useCallback((left: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.style.scrollBehavior = "auto";
+    el.style.scrollSnapType = "none";
+    el.scrollLeft = left;
+    requestAnimationFrame(() => {
+      el.style.scrollBehavior = "";
+      el.style.scrollSnapType = "";
+    });
+  }, []);
+
+  // dim cards cut off at the edges (see .work-slide) and move the progress bar
   const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    // cards fully in view are shown sharp; ones cut off at the edges are dimmed (see .work-slide)
     const box = el.getBoundingClientRect();
     for (const li of Array.from(el.children) as HTMLElement[]) {
       const r = li.getBoundingClientRect();
       li.dataset.in = String(r.left >= box.left - 8 && r.right <= box.right + 8);
     }
+    const set = setWidth();
     setPos({
-      prev: el.scrollLeft > 4,
-      next: el.scrollLeft < max - 4,
-      progress: max > 0 ? el.scrollLeft / max : 0,
-      view: el.scrollWidth > 0 ? el.clientWidth / el.scrollWidth : 1,
+      progress: set > 0 ? (el.scrollLeft % set) / set : 0,
+      view: set > 0 ? Math.min(1, el.clientWidth / set) : 1,
     });
-  }, []);
+  }, [setWidth]);
+
+  // once scrolling stops past the first set, jump back one set
+  const settle = useRef<number | undefined>(undefined);
+  const onScroll = () => {
+    measure();
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      const el = track.current;
+      const set = setWidth();
+      if (el && set > 0 && el.scrollLeft >= set - 2) jump(el.scrollLeft - set);
+    }, 160);
+  };
 
   useEffect(() => {
     measure();
@@ -187,17 +217,18 @@ export default function WorkTabs({
     return () => window.removeEventListener("resize", measure);
   }, [measure, current]);
 
-  // move by one card; going forward from the last card wraps back to the first
-  const slide = useCallback((dir: 1 | -1, wrap = false) => {
-    const el = track.current;
-    const card = el?.firstElementChild as HTMLElement | null;
-    if (!el || !card) return;
-    if (wrap && dir === 1 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 4) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-      return;
-    }
-    el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: "smooth" });
-  }, []);
+  // move by one card, in either direction, forever
+  const slide = useCallback(
+    (dir: 1 | -1) => {
+      const el = track.current;
+      const card = el?.firstElementChild as HTMLElement | null;
+      if (!el || !card) return;
+      // going back from the very start: hop to the same spot in the copy first
+      if (dir === -1 && el.scrollLeft < 4) jump(el.scrollLeft + setWidth());
+      requestAnimationFrame(() => el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: "smooth" }));
+    },
+    [jump, setWidth],
+  );
 
   // auto-scroll every few seconds; paused while hovered, touched or focused, when off screen,
   // when the tab is hidden, and never for people who ask for reduced motion
@@ -219,7 +250,7 @@ export default function WorkTabs({
     );
     io.observe(el);
     const timer = window.setInterval(() => {
-      if (!paused.current && visible.current && !document.hidden) slide(1, true);
+      if (!paused.current && visible.current && !document.hidden) slide(1);
     }, 2500);
     return () => {
       window.clearInterval(timer);
@@ -273,14 +304,14 @@ export default function WorkTabs({
           ))}
         </div>
         <div className="flex gap-2">
-          <Arrow dir="prev" disabled={!pos.prev} onClick={() => slide(-1)} />
-          <Arrow dir="next" disabled={!pos.next} onClick={() => slide(1)} />
+          <Arrow dir="prev" disabled={false} onClick={() => slide(-1)} />
+          <Arrow dir="next" disabled={false} onClick={() => slide(1)} />
         </div>
       </div>
       <ul
         key={tabs[current].key}
         ref={track}
-        onScroll={measure}
+        onScroll={onScroll}
         onMouseEnter={pause}
         onMouseLeave={resume}
         onTouchStart={pause}
@@ -292,9 +323,9 @@ export default function WorkTabs({
         aria-labelledby={`${base}-tab-${current}`}
         className="-mx-2 mt-8 flex snap-x snap-mandatory scroll-px-2 gap-6 overflow-x-auto scroll-smooth px-2 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {tabs[current].items.map((w, i) => (
-          <Card key={w.id} w={w} i={i} />
-        ))}
+        {Array.from({ length: copies }, (_, copy) =>
+          items.map((w, i) => <Card key={`${w.id}-${copy}`} w={w} i={copy * items.length + i} clone={copy > 0} />),
+        )}
       </ul>
       {/* how far along the slider you are */}
       <div
@@ -305,7 +336,7 @@ export default function WorkTabs({
           className="h-full rounded-full bg-navy transition-[margin] duration-300"
           style={{
             width: `${Math.max(pos.view, 0.08) * 100}%`,
-            marginLeft: `${pos.progress * (1 - Math.max(pos.view, 0.08)) * 100}%`,
+            marginLeft: `${pos.progress * 100 * (1 - Math.max(pos.view, 0.08))}%`,
           }}
         />
       </div>
