@@ -1,3 +1,4 @@
+import ServiceImages from "@/components/ServiceImages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import IndustriesDial from "@/components/IndustriesDial";
@@ -19,6 +20,19 @@ const shipped = featuredOrder
   .slice(0, 5);
 
 const subServiceCount = serviceMenu.reduce((n, s) => n + Math.max(1, s.items.length), 0);
+
+// Descriptions of the pictures shown beside the service cards (public/services/<id>.jpg).
+const serviceShotAlt: Record<string, string> = {
+  "bespoke-software": "A monitor showing a project dashboard with clients, status and budgets",
+  "application-development": "A website shown on a laptop, a tablet and a phone",
+  cybersecurity: "A steel padlock and a hardware security key beside a laptop",
+  "innovation-lab": "A circuit board prototype wired on a breadboard",
+  "ai-services": "A phone showing a chat with an AI assistant analysing sales",
+  "ecommerce-design": "An online store on a tablet next to a shopping bag",
+  "cloud-devops": "A server rack with blue and orange network cables",
+  "outsourcing-teams": "A team working together on laptops around a table",
+  "support-maintenance": "A support headset beside a laptop showing passed checks",
+};
 
 export default function Home() {
   return (
@@ -121,6 +135,9 @@ export default function Home() {
               <Link href="/services" className="btn-secondary mt-8 px-6 py-3">
                 View all services
               </Link>
+              <ServiceImages
+                slides={serviceMenu.map((s) => ({ id: s.id, title: s.title, src: `/services/${s.id}.jpg`, alt: serviceShotAlt[s.id] ?? "" }))}
+              />
             </div>
           </div>
 
@@ -131,6 +148,7 @@ export default function Home() {
             {serviceMenu.map((s, i) => (
               <li
                 key={s.id}
+                data-service-card
                 style={{ "--i": i } as React.CSSProperties}
                 className="group sticky top-[calc(5.75rem+var(--i)*0.75rem)] mb-6 min-[769px]:top-[calc(7rem+var(--i)*1rem)] min-[769px]:mb-10 min-[769px]:last:mb-0"
               >
