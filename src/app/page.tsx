@@ -220,9 +220,8 @@ function LatestPosts() {
     <section aria-labelledby="blog-heading" className="mx-auto max-w-6xl px-6 pt-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue">From the blog</p>
-          <h2 id="blog-heading" className="mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-            Latest articles
+          <h2 id="blog-heading" className="text-4xl font-bold tracking-tight text-navy sm:text-5xl">
+            Featured insights
           </h2>
         </div>
         <Link href="/blog" className="btn-secondary px-6 py-3">

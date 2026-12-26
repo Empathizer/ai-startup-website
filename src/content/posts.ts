@@ -4,7 +4,10 @@
 // - slug:    the web address, /blog/<slug> (lowercase words joined by "-", must be unique)
 // - date:    publish date, YYYY-MM-DD
 // - excerpt: one or two sentences for the cards and Google
-// - cover:   optional image path in /public, e.g. "/blog/my-post.jpg" (a wide 16:9 image looks best)
+// - category: short label shown on the card, e.g. "Security"
+// - art:     card artwork when there is no cover: "rings", "beams", "prism" or "orbs"
+// - cover:   optional image path in /public, e.g. "/blog/my-post.jpg" (replaces the artwork;
+//            portrait 6:7, best 1200 x 1400 px, JPG or WebP under ~300 KB, subject in the centre)
 // - content: the article in Markdown: ## heading, **bold**, - list, [text](link), ![alt](/blog/image.jpg)
 //            (avoid the ` backtick character inside the text, or write it as \`)
 
@@ -13,6 +16,8 @@ export type Post = {
   title: string;
   date: string;
   excerpt: string;
+  category?: string;
+  art?: "rings" | "beams" | "prism" | "orbs";
   cover?: string;
   content: string;
 };
@@ -22,6 +27,8 @@ export const posts: Post[] = [
     slug: "fixed-price-dedicated-team-or-time-and-materials",
     title: "Fixed price, dedicated team or time & materials: how to choose",
     date: "2026-12-12",
+    category: "Engagement models",
+    art: "orbs",
     excerpt: "The way you pay for software shapes how it gets built. Here is how the three common models work, and which one fits your project.",
     content: `
 Before a single line of code is written, one decision quietly shapes the whole project: **how you pay for it**. Most software houses offer three models. None is better in general; each fits a different kind of project.
@@ -76,6 +83,8 @@ Not sure which one fits? [Tell us about your project](/contact) and we will reco
     slug: "what-your-mvp-actually-needs",
     title: "What your MVP actually needs (and what can wait)",
     date: "2026-12-19",
+    category: "Product strategy",
+    art: "prism",
     excerpt: "An MVP is not a smaller version of the final product. It is the fastest way to learn whether people want it. Here is how to cut it down without cutting corners.",
     content: `
 A minimum viable product is often misunderstood as "the full product, but cheaper". It is something different: **the smallest thing you can put in front of real users to learn whether your idea works**.
@@ -121,6 +130,8 @@ If you have an idea and want help deciding what goes into the first version, [ge
     slug: "keeping-software-secure-after-launch",
     title: "Keeping your software secure after launch: a practical checklist",
     date: "2026-12-26",
+    category: "Security",
+    art: "rings",
     excerpt: "Launch day is not the finish line for security. These are the habits that keep a live app and its users' data safe over time.",
     content: `
 Most security problems don't come from clever attacks on launch day. They come from **small things left unattended for months**: an old library, a forgotten admin account, a backup nobody tested.
