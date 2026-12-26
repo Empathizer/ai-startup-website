@@ -11,9 +11,10 @@ import {
   type KeyboardEvent,
 } from "react";
 import TechLogo from "@/components/TechLogo";
+import WorkCover from "@/components/WorkCover";
 import type { WorkItem } from "@/lib/site";
 
-export type WorkCard = WorkItem & { photo: string | null; page: string | null };
+export type WorkCard = WorkItem & { photo: string | null; page: string | null; steps: string[] };
 
 function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean }) {
   return (
@@ -29,15 +30,8 @@ function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-blue to-navy"
-            role="img"
-            aria-label={w.title}
-          >
-            <div
-              className="grid-bg absolute inset-0 opacity-60"
-              aria-hidden="true"
-            />
+          <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+            <WorkCover id={w.id} title={w.title} category={w.category} steps={w.steps} />
           </div>
         )}
         {w.sample && (

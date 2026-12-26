@@ -11,6 +11,7 @@ import { SectionHeading } from "@/components/ui";
 import { site } from "@/lib/site";
 import { workEntries, type WorkEntry } from "@/lib/work";
 import { isShowcase, photoFor } from "@/lib/workPhoto";
+import WorkCover from "@/components/WorkCover";
 
 export function generateStaticParams() {
   return workEntries.map((w) => ({ slug: w.id }));
@@ -67,11 +68,7 @@ function Showcase({ w, photo }: { w: WorkEntry; photo: string | null }) {
         {photo ? (
           <Image src={photo} alt={`${w.title} screenshot`} fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-top" />
         ) : (
-          <div className="absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br from-blue to-navy" role="img" aria-label={w.title}>
-            <div className="grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
-            <span className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-orange/30 blur-3xl" aria-hidden="true" />
-            <p className="relative px-6 text-center text-3xl font-black tracking-tight text-white sm:text-5xl">{w.title}</p>
-          </div>
+          <WorkCover id={w.id} title={w.title} category={w.category} steps={w.detail.flow?.steps.map((x) => x.title) ?? []} large />
         )}
       </div>
     </div>
@@ -354,7 +351,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
                 {nextPhoto ? (
                   <Image src={nextPhoto} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                 ) : (
-                  <div className="grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
+                  <WorkCover id={next.id} title={next.title} category={next.category} steps={next.detail.flow?.steps.map((x) => x.title) ?? []} large />
                 )}
               </div>
             </Link>
@@ -380,7 +377,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
                     {p ? (
                       <Image src={p} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
                     ) : (
-                      <div className="grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
+                      <WorkCover id={m.id} title={m.title} category={m.category} steps={m.detail.flow?.steps.map((x) => x.title) ?? []} />
                     )}
                   </div>
                   <div className="p-5">
