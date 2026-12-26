@@ -6,8 +6,8 @@ import ServiceIcon from "@/components/ServiceIcon";
 import Work from "@/components/Work";
 import { AgileFlow } from "@/components/diagrams";
 import { Counter, Reveal } from "@/components/motion";
-import { DataTable, Faqs, SectionHeading, TechMarquee } from "@/components/ui";
-import { engagementModels, serviceDetails, technologies } from "@/lib/details";
+import { Faqs, SectionHeading, TechMarquee } from "@/components/ui";
+import { serviceDetails, technologies } from "@/lib/details";
 import { agile, faqs, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
 import { workDetails } from "@/lib/work";
 
@@ -213,17 +213,6 @@ export default function Home() {
         />
         <div className="mt-10">
           <Work />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 pt-24">
-        <SectionHeading eyebrow="Ways to work together" title="Engagement models" />
-        <div className="mt-10">
-          <DataTable
-            caption="Engagement models compared"
-            head={["Model", "Best for", "Billing", "Flexibility", "Your involvement"]}
-            rows={engagementModels.map((m) => [m.name, m.bestFor, m.billing, m.flexibility, m.involvement])}
-          />
         </div>
       </section>
 
