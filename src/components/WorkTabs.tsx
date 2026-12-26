@@ -156,7 +156,6 @@ export default function WorkTabs({
   const [current, setCurrent] = useState(0);
   const base = useId();
   const track = useRef<HTMLUListElement>(null);
-  const [pos, setPos] = useState({ progress: 0, view: 1 });
   const items = tabs[current]?.items ?? [];
   // The cards are rendered more than once so the slider can run on endlessly to the right:
   // once it reaches the first copy it jumps back by exactly one set, which looks identical.
@@ -183,7 +182,7 @@ export default function WorkTabs({
     });
   }, []);
 
-  // dim cards cut off at the edges (see .work-slide) and move the progress bar
+  // dim cards cut off at the edges (see .work-slide)
   const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
@@ -192,12 +191,7 @@ export default function WorkTabs({
       const r = li.getBoundingClientRect();
       li.dataset.in = String(r.left >= box.left - 8 && r.right <= box.right + 8);
     }
-    const set = setWidth();
-    setPos({
-      progress: set > 0 ? (el.scrollLeft % set) / set : 0,
-      view: set > 0 ? Math.min(1, el.clientWidth / set) : 1,
-    });
-  }, [setWidth]);
+  }, []);
 
   // once scrolling stops past the first set, jump back one set
   const settle = useRef<number | undefined>(undefined);
@@ -294,12 +288,7 @@ export default function WorkTabs({
                   : "text-muted hover:text-navy"
               }`}
             >
-              {t.label}{" "}
-              <span
-                className={i === current ? "text-white/60" : "text-muted/70"}
-              >
-                {t.items.length}
-              </span>
+              {t.label}
             </button>
           ))}
         </div>
@@ -327,19 +316,6 @@ export default function WorkTabs({
           items.map((w, i) => <Card key={`${w.id}-${copy}`} w={w} i={copy * items.length + i} clone={copy > 0} />),
         )}
       </ul>
-      {/* how far along the slider you are */}
-      <div
-        className="mt-4 h-1 overflow-hidden rounded-full bg-border"
-        aria-hidden="true"
-      >
-        <div
-          className="h-full rounded-full bg-navy transition-[margin] duration-300"
-          style={{
-            width: `${Math.max(pos.view, 0.08) * 100}%`,
-            marginLeft: `${pos.progress * 100 * (1 - Math.max(pos.view, 0.08))}%`,
-          }}
-        />
-      </div>
     </div>
   );
 }
