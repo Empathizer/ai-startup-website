@@ -181,13 +181,37 @@ export default function WorkTabs({
     return () => window.removeEventListener("resize", measure);
   }, [measure, current]);
 
-  // move by one card
-  const slide = (dir: 1 | -1) => {
+  // move by one card; going forward from the last card wraps back to the first
+  const slide = useCallback((dir: 1 | -1, wrap = false) => {
     const el = track.current;
     const card = el?.firstElementChild as HTMLElement | null;
     if (!el || !card) return;
+    if (wrap && dir === 1 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 4) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
     el.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: "smooth" });
-  };
+  }, []);
+
+  // auto-scroll every few seconds; paused while hovered, touched or focused, when off screen,
+  // when the tab is hidden, and never for people who ask for reduced motion
+  const paused = useRef(false);
+  const visible = useRef(false);
+  useEffect(() => {
+    const el = track.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    const timer = window.setInterval(() => {
+      if (!paused.current && visible.current && !document.hidden) slide(1, true);
+    }, 3500);
+    return () => {
+      window.clearInterval(timer);
+      io.disconnect();
+    };
+  }, [slide, current]);
+  const pause = () => (paused.current = true);
+  const resume = () => (paused.current = false);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -241,6 +265,12 @@ export default function WorkTabs({
         key={tabs[current].key}
         ref={track}
         onScroll={measure}
+        onMouseEnter={pause}
+        onMouseLeave={resume}
+        onTouchStart={pause}
+        onTouchEnd={() => window.setTimeout(resume, 4000)}
+        onFocus={pause}
+        onBlur={resume}
         id={`${base}-panel`}
         role="tabpanel"
         aria-labelledby={`${base}-tab-${current}`}
