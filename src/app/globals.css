@@ -240,9 +240,24 @@ body {
   border-color: rgba(37, 99, 235, 0.35);
 }
 
+/* Projects slider (WorkTabs.tsx): cards rise in one by one the first time the slider is seen,
+   and cards cut off at the edges shrink and fade a little, then grow back as they slide into view */
+.work-slide {
+  opacity: 0; translate: 0 28px;
+  /* also keeps the hover lift from .card-lift, since this rule replaces its transition list */
+  transition: opacity 0.6s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1), scale 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease,
+    transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+  transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms, 0ms, 0ms, 0ms;
+}
+.is-settled > .work-slide { transition-delay: 0ms; }
+.is-shown > .work-slide { opacity: 1; translate: 0 0; }
+.is-shown > .work-slide[data-in="false"] { opacity: 0.45; scale: 0.94; filter: saturate(0.6); }
+
+
 @media (prefers-reduced-motion: reduce) {
   .reveal, .grow-x, .grow-y { opacity: 1; transform: none; transition: none; }
   .blob, .marquee-track, .flow-line, .flow-line-y, .spin-slow, .ping-ring { animation: none; }
+  .work-slide { opacity: 1; translate: none; transition: none; }
   .hero-underline path { animation: none; stroke-dashoffset: 0; }
   .hero-row { animation: none; opacity: 1; }
   .card-lift:hover { transform: none; }

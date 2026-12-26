@@ -15,9 +15,9 @@ import type { WorkItem } from "@/lib/site";
 
 export type WorkCard = WorkItem & { photo: string | null; page: string | null };
 
-function Card({ w }: { w: WorkCard }) {
+function Card({ w, i }: { w: WorkCard; i: number }) {
   return (
-    <li className="card-lift group relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]">
+    <li data-in="true" style={{ "--d": `${Math.min(i, 3) * 110}ms` } as React.CSSProperties} className="work-slide card-lift group relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]">
       <div className="relative aspect-[16/10] overflow-hidden">
         {w.photo ? (
           <Image
@@ -167,6 +167,12 @@ export default function WorkTabs({
     const el = track.current;
     if (!el) return;
     const max = el.scrollWidth - el.clientWidth;
+    // cards fully in view are shown sharp; ones cut off at the edges are dimmed (see .work-slide)
+    const box = el.getBoundingClientRect();
+    for (const li of Array.from(el.children) as HTMLElement[]) {
+      const r = li.getBoundingClientRect();
+      li.dataset.in = String(r.left >= box.left - 8 && r.right <= box.right + 8);
+    }
     setPos({
       prev: el.scrollLeft > 4,
       next: el.scrollLeft < max - 4,
@@ -200,11 +206,21 @@ export default function WorkTabs({
   useEffect(() => {
     const el = track.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.3 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible.current = e.isIntersecting;
+        if (e.isIntersecting && !el.classList.contains("is-shown")) {
+          el.classList.add("is-shown");
+          // after the entrance, edge dimming should react without the stagger delay
+          window.setTimeout(() => el.classList.add("is-settled"), 1200);
+        }
+      },
+      { threshold: 0.3 },
+    );
     io.observe(el);
     const timer = window.setInterval(() => {
       if (!paused.current && visible.current && !document.hidden) slide(1, true);
-    }, 3500);
+    }, 2500);
     return () => {
       window.clearInterval(timer);
       io.disconnect();
@@ -276,8 +292,8 @@ export default function WorkTabs({
         aria-labelledby={`${base}-tab-${current}`}
         className="-mx-2 mt-8 flex snap-x snap-mandatory scroll-px-2 gap-6 overflow-x-auto scroll-smooth px-2 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {tabs[current].items.map((w) => (
-          <Card key={w.id} w={w} />
+        {tabs[current].items.map((w, i) => (
+          <Card key={w.id} w={w} i={i} />
         ))}
       </ul>
       {/* how far along the slider you are */}
