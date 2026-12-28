@@ -65,7 +65,7 @@ function Card({
         <p className="flex shrink-0 items-center gap-3 font-mono text-sm">
           <span className="rounded-md bg-blue px-2.5 py-1 font-semibold text-white shadow-lg shadow-blue/30">{num(index)}</span>
           <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-          <span className="text-soft/60">{num(total - 1)}</span>
+          <span className="text-soft">{num(total - 1)}</span>
         </p>
         {item.standards.length > 0 && (
           // One line that scrolls on its own (two copies loop seamlessly); pauses on hover

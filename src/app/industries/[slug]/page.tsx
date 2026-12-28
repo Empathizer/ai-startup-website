@@ -1,3 +1,4 @@
+import { seoText, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   const found = find((await params).slug);
   if (!found) return {};
   return {
-    title: `${found.industry.title} Software Development`,
-    description: `${found.detail.tagline} ${found.industry.body}`,
+    title: seoTitle(`${found.industry.title} Software Development`),
+    description: seoText(`${found.detail.tagline} ${found.industry.body}`),
     alternates: { canonical: `/industries/${found.industry.id}` },
   };
 }

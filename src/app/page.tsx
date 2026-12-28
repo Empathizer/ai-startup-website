@@ -40,7 +40,7 @@ export default function Home() {
       {/* Hero: plain navy, headline on the left, real recent projects on the right */}
       <section className="hero relative overflow-hidden" style={{ background: "var(--navy)" }}>
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-36 sm:pt-44 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-          <Reveal>
+          <div className="hero-in">
             <p className="text-sm font-semibold text-orange">{site.name} · Software house</p>
             <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
               We build software that{" "}
@@ -64,9 +64,9 @@ export default function Home() {
                 Explore services
               </Link>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={150}>
+          <div className="hero-in [animation-delay:150ms]">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03]">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <p className="text-sm font-semibold text-white">Recently shipped</p>
@@ -90,7 +90,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
         </div>
 
         <div className="relative border-t border-white/10">

@@ -11,7 +11,7 @@ import { agile, serviceMenu, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Software Development Services",
-  description: `Bespoke software, application development, AI services, ecommerce and design, cloud and DevOps, cybersecurity, outsourcing teams, and support and maintenance by ${site.name}.`,
+  description: "Bespoke software, apps, AI, ecommerce, cloud and DevOps, cybersecurity, dedicated teams, and support and maintenance, from one software house.",
   alternates: { canonical: "/services" },
 };
 

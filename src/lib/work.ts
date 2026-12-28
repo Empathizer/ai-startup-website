@@ -324,49 +324,20 @@ export const workDetails: Record<string, WorkDetail> = {
       { title: "Analytics & reports", body: "A dashboard and downloadable reports. A mining access application is also available." },
     ],
   },
-  proteus: {
-    overview: [
-      "PROTEUS is our desktop face-swap app for Apple Silicon Macs. It takes a live webcam feed, including a phone used as a webcam, swaps in a chosen face in real time, and outputs the result as a virtual camera for Zoom, Google Meet, Telegram and similar apps.",
-      "It is made for consensual use: fun filters, costume-style calls with people who know a swap is being used, and content creation. It is not for impersonating anyone.",
-    ],
-    facts: [
-      { label: "Type", value: "Product · Desktop app" },
-      { label: "Category", value: "Computer vision" },
-      { label: "Platform", value: "macOS (Apple Silicon)" },
-      { label: "Works with", value: "Zoom, Meet, Telegram, WhatsApp" },
-    ],
-    features: [
-      { title: "Live face swap", body: "Swaps the largest face, or every face, in the webcam feed in real time." },
-      { title: "Phone as webcam", body: "Works with Iriun and DroidCam, with a camera picker that finds the right device." },
-      { title: "Virtual camera output", body: "Shows up as a camera in call apps, with an extra stream option for apps that need it." },
-      { title: "Apple Silicon acceleration", body: "Uses the Mac's built-in AI acceleration for speed, and falls back automatically." },
-      { title: "Desktop GUI", body: "Live preview, source photo check, controls, FPS and a status log." },
-      { title: "Clear error help", body: "When a camera or model is missing, the app explains exactly how to fix it." },
-    ],
-    flow: {
-      title: "How it works",
-      steps: [
-        { title: "Camera in", body: "Your webcam or a phone used as a webcam." },
-        { title: "Detect faces", body: "The app finds faces, checking every few frames to save power." },
-        { title: "Swap", body: "The chosen face is swapped in on every frame, in real time." },
-        { title: "Virtual camera out", body: "The result appears as a camera you pick in your call app." },
-      ],
-    },
-  },
   vertumnus: {
     overview: [
-      "Vertumnus is our real-time desktop voice changer. It takes your microphone, converts your voice with an AI model, and sends it to a virtual microphone that Discord, Zoom, WhatsApp Desktop, OBS or games can use.",
-      "It supports two modes: a trained voice model you own or have a licence for, and an instant mode that learns a voice from a few short clips with no training at all.",
+      "Vertumnus is our real-time voice effects app for streamers, gamers and content creators. It takes your microphone, transforms your voice with AI and audio effects, and sends it to a virtual microphone that Discord, OBS or your game can use.",
+      "It is built for character voices and creative content, using voice models you own or have a licence for, and it runs locally on your own computer.",
     ],
     facts: [
       { label: "Type", value: "Product · Desktop app" },
-      { label: "Category", value: "AI voice" },
+      { label: "Category", value: "Creator tools · AI audio" },
       { label: "Platforms", value: "Windows, macOS" },
       { label: "Measured latency", value: "0.8–1.1 s on an RTX 5060 Ti" },
     ],
     features: [
-      { title: "Two voice modes", body: "Use a trained voice model, or an instant voice from 1–30 second reference clips." },
-      { title: "Works in any app", body: "Appears as a microphone that any app on Windows or macOS can pick up." },
+      { title: "Real-time AI voice", body: "Transforms your voice as you speak, using licensed or self-made voice models." },
+      { title: "Works in any app", body: "Appears as a microphone that Discord, OBS, games and other apps can pick up." },
       { title: "GPU aware", body: "Detects NVIDIA and AMD Radeon GPUs and installs the right setup, with CPU as a fallback." },
       { title: "One-command setup", body: "A Windows setup script installs what's missing and can be re-run safely." },
       { title: "Effects & monitor", body: "Audio effects, plus a monitor toggle to hear yourself without changing what others hear." },
@@ -376,9 +347,9 @@ export const workDetails: Record<string, WorkDetail> = {
       title: "How it works",
       steps: [
         { title: "Mic in", body: "Speak into your normal microphone." },
-        { title: "AI conversion", body: "AI converts each moment of audio into the new voice, plus effects." },
-        { title: "Virtual mic out", body: "The converted voice goes to a virtual microphone." },
-        { title: "Use it anywhere", body: "Pick that microphone in Discord, Zoom, OBS or your game." },
+        { title: "AI voice", body: "AI transforms each moment of audio into the chosen voice, plus effects." },
+        { title: "Virtual mic out", body: "The new voice goes to a virtual microphone." },
+        { title: "Stream or play", body: "Pick that microphone in Discord, OBS or your game." },
       ],
     },
   },

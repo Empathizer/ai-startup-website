@@ -5,11 +5,11 @@ import ServiceIcon from "@/components/ServiceIcon";
 import { Reveal } from "@/components/motion";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { industryDetails } from "@/lib/details";
-import { industries, serviceMenu, site } from "@/lib/site";
+import { industries, serviceMenu } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
-  description: `${site.name} builds software, apps, ecommerce and AI solutions for healthcare, finance, retail, education, manufacturing, logistics, real estate, hospitality, startups and enterprises.`,
+  description: "Software, apps, ecommerce and AI for healthcare, finance, retail, education, manufacturing, logistics, real estate, hospitality and startups.",
   alternates: { canonical: "/industries" },
 };
 

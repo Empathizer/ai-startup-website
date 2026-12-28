@@ -10,7 +10,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import TechLogo from "@/components/TechLogo";
+import { siApple, siGoogleplay } from "simple-icons";
 import WorkCover from "@/components/WorkCover";
 import type { WorkItem } from "@/lib/site";
 
@@ -87,10 +87,10 @@ function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean
           >
             {(
               [
-                ["ios", "App Store", "Apple"],
-                ["android", "Google Play", "Google Play"],
+                ["ios", "App Store", siApple.path],
+                ["android", "Google Play", siGoogleplay.path],
               ] as const
-            ).map(([key, label, logo]) =>
+            ).map(([key, label, iconPath]) =>
               w.apps?.[key] ? (
                 <li key={key}>
                   <a
@@ -99,7 +99,9 @@ function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean
                     rel="noopener"
                     className="inline-flex items-center gap-2 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue"
                   >
-                    <TechLogo name={logo} size={14} color="currentColor" />
+                    <svg viewBox="0 0 24 24" width={14} height={14} fill="currentColor" className="shrink-0" aria-hidden="true">
+                      <path d={iconPath} />
+                    </svg>
                     {label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -291,6 +293,8 @@ export default function WorkTabs({
           <Arrow dir="next" disabled={false} onClick={() => slide(1)} />
         </div>
       </div>
+      {/* the tab panel wraps the list, so the list keeps its normal list meaning for screen readers */}
+      <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${current}`}>
       <ul
         key={tabs[current].key}
         ref={track}
@@ -301,15 +305,13 @@ export default function WorkTabs({
         onTouchEnd={() => window.setTimeout(resume, 4000)}
         onFocus={pause}
         onBlur={resume}
-        id={`${base}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${base}-tab-${current}`}
         className="-mx-2 mt-8 flex snap-x snap-mandatory scroll-px-2 gap-6 overflow-x-auto scroll-smooth px-2 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Array.from({ length: copies }, (_, copy) =>
           items.map((w, i) => <Card key={`${w.id}-${copy}`} w={w} i={copy * items.length + i} clone={copy > 0} />),
         )}
       </ul>
+      </div>
     </div>
   );
 }

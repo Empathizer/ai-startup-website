@@ -9,9 +9,10 @@ export const site = {
   name: "Programmers Fleet",
   tagline: "Custom software, apps, ecommerce and AI, built to last",
   description:
-    "Programmers Fleet is a software house that designs, builds and maintains bespoke software, web, mobile and desktop applications, ecommerce stores, AI solutions and AI agents, with DevOps and ongoing support, for companies that need software that works.",
-  // Set NEXT_PUBLIC_SITE_URL in production (e.g. https://programmersfleet.com)
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    "Software house that designs, builds and maintains bespoke software, web and mobile apps, ecommerce stores and AI agents, with DevOps and ongoing support.",
+  // The live address, used for Google (canonical links), the sitemap and link previews.
+  // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
   email: "hello@programmersfleet.com", // TODO: replace with your real email
   location: "Pakistan", // TODO: city / country
   keywords: [
@@ -226,14 +227,13 @@ export const products: WorkItem[] = [
   { id: "geoaxis", title: "GeoAxis", category: "Civil engineering · Land surveying", summary: "Cadastral survey platform for Botswana surveyors: import field data, adjust traverses, generate DSM-compliant survey diagrams and plans, and map 4,000+ national reference marks.", href: "https://geoaxis-omega.vercel.app" },
   { id: "ted-studio", title: "Ted Studio", category: "Creative tools · AI editing", summary: "Browser-based AI photo and video editor: erase objects, remove backgrounds, edit by text prompt, trim clips and turn photos into video.", href: "https://tedstudio-lemon.vercel.app" },
   { id: "visitor-ms", title: "VisitorMS", category: "Security · Visitor management", summary: "Multi-tenant platform for checking visitors in and out, verifying IDs with a phone camera, managing blacklists and reporting.", href: "https://visitor-management-sa.vercel.app" },
-  { id: "vertumnus", title: "Vertumnus", category: "Desktop app · AI voice", summary: "Real-time voice changer for Windows and macOS that converts your mic with AI voice models and sends it to Discord, Zoom, OBS or games as a virtual microphone, with about 1 second of latency on an RTX GPU." },
-  { id: "proteus", title: "PROTEUS", category: "Desktop app · Computer vision", summary: "Real-time face-swap app for Apple Silicon Macs that takes a webcam or phone camera feed and sends it to Zoom, Meet or Telegram as a virtual camera, made for consensual fun and content creation." },
+  { id: "vertumnus", title: "Vertumnus", category: "Desktop app · Creator tools", summary: "Real-time AI voice effects for streamers, gamers and content creators on Windows and macOS, delivered as a virtual microphone for Discord, OBS and games." },
 ];
 
 // Order of the "Projects" tab, which lists everything: the work most likely to impress clients comes first.
 export const featuredOrder = [
   "fleetxchange", "babahub", "geoaxis", "ship-sense", "ted-studio", "legend-erp", "visitor-ms",
-  "petwealth", "wahat", "aima", "marblepk", "vertumnus", "proteus", "field-book", "legend", "kingsmen", "truesofts",
+  "petwealth", "wahat", "aima", "marblepk", "vertumnus", "field-book", "legend", "kingsmen", "truesofts",
 ];
 
 export const faqs = [

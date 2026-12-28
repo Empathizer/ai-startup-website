@@ -29,6 +29,8 @@ export default function BlogPage() {
         {posts.length === 0 ? (
           <p className="rounded-2xl border border-border bg-card p-10 text-center text-lg text-muted">New articles are on the way. Check back soon.</p>
         ) : (
+          <>
+          <h2 className="sr-only">All articles</h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p, i) => (
               <li key={p.slug}>
@@ -38,6 +40,7 @@ export default function BlogPage() {
               </li>
             ))}
           </ul>
+          </>
         )}
       </section>
       <CTA />

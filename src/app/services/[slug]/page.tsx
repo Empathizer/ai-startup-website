@@ -1,3 +1,4 @@
+import { seoText } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!found) return {};
   return {
     title: found.service.title,
-    description: `${found.service.body} ${site.name}.`,
+    description: seoText(found.service.body),
     alternates: { canonical: `/services/${found.service.id}` },
   };
 }

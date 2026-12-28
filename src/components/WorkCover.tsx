@@ -1,10 +1,9 @@
 /**
- * Cover for work that has no screenshot (desktop apps such as Vertumnus, PROTEUS and Legend Tailor ERP).
+ * Cover for work that has no screenshot (desktop apps such as Vertumnus and Legend Tailor ERP).
  * It shows the product name and its real "How it works" steps, not a made-up screen.
  */
 const accents: Record<string, { dot: string; glow: string; text: string }> = {
   vertumnus: { dot: "bg-orange", glow: "bg-orange/35", text: "text-orange" },
-  proteus: { dot: "bg-[#38bdf8]", glow: "bg-[#38bdf8]/30", text: "text-[#7dd3fc]" },
   "legend-erp": { dot: "bg-[#f5c451]", glow: "bg-[#f5c451]/25", text: "text-[#f5c451]" },
 };
 const fallback = { dot: "bg-blue", glow: "bg-blue/40", text: "text-[#93b4ff]" };

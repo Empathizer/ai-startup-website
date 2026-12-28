@@ -1,3 +1,4 @@
+import { seoText, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const w = find((await params).slug);
   if (!w) return {};
   return {
-    title: `${w.title}: ${w.category}`,
-    description: w.summary,
+    title: seoTitle(`${w.title}: ${w.category}`),
+    description: seoText(w.summary),
     alternates: { canonical: `/work/${w.id}` },
   };
 }

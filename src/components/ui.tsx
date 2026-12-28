@@ -35,7 +35,8 @@ export function PageHero({
             ))}
           </nav>
         )}
-        <Reveal>
+        {/* plain CSS entrance: the hero shows straight away, without waiting for JavaScript */}
+        <div className="hero-in">
           {eyebrow && (
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs font-medium uppercase tracking-wider text-white/80">
               <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
@@ -45,7 +46,7 @@ export function PageHero({
           <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">{title}</h1>
           {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{intro}</p>}
           {children && <div className="mt-10">{children}</div>}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

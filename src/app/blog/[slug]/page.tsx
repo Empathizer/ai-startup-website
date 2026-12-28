@@ -1,3 +1,4 @@
+import { seoText, seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = getPost((await params).slug);
   if (!post) return { title: "Article not found" };
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: seoTitle(post.title),
+    description: seoText(post.excerpt),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date, ...(post.cover ? { images: [post.cover] } : {}) },
   };

@@ -163,7 +163,7 @@ export default function Header() {
   return (
     <HeaderShell>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="hdr-ink flex shrink-0 items-center text-navy" aria-label={`${site.name}, home`}>
+        <Link href="/" className="hdr-ink flex shrink-0 items-center text-navy">
           <Logo className="h-12 w-auto sm:h-14" title={site.name} />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 text-sm">
