@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -20,6 +21,22 @@ export default function ContactPage() {
       </section>
       <section>
         <div className="mx-auto max-w-2xl px-6 pt-12">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener"
+            className="group mb-8 flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/[0.06] p-5 transition-colors hover:border-[#25D366] sm:p-6"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+              <WhatsAppIcon size={26} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-navy">Prefer WhatsApp? Chat with us</span>
+              <span className="block text-muted">{site.whatsapp.display} · usually the fastest way to reach us</span>
+            </span>
+            <span aria-hidden="true" className="text-xl text-navy transition-transform group-hover:translate-x-1">→</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           {/* This form opens the visitor's email app. To receive submissions directly,
               connect a form service (e.g. Formspree) or add a Next.js Server Action. */}
           <form action={`mailto:${site.email}`} method="post" encType="text/plain" className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">

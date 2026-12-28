@@ -14,6 +14,8 @@ export const site = {
   // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
   email: "hello@programmersfleet.com", // TODO: replace with your real email
+  // WhatsApp: shown in the footer, on the contact page and as the floating chat button
+  whatsapp: { display: "+92 337 3443398", number: "923373443398" },
   location: "Pakistan", // TODO: city / country
   keywords: [
     "software house",
@@ -271,3 +273,8 @@ export const industries = [
   { id: "real-estate-hospitality", icon: "property" as const, title: "Real Estate & Hospitality", body: "Property, travel, hotel and restaurant businesses: listings, bookings, rentals and guest experience apps." },
   { id: "startups-enterprises", icon: "rocket" as const, title: "Startups & Enterprises", body: "From founders building an MVP to established companies, agencies, professional firms and nonprofits modernizing how they work." },
 ];
+
+/** A WhatsApp chat link to the company number, with an optional ready-made first message. */
+export function whatsappLink(text = `Hi ${site.name}, I'd like to discuss a project.`) {
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+}

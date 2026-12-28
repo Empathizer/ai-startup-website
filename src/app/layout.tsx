@@ -3,6 +3,7 @@ import { Geist_Mono, Lato } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 
@@ -43,6 +44,7 @@ const organization = {
   name: site.name,
   url: site.url,
   email: site.email,
+  telephone: site.whatsapp.display,
   description: site.description,
   sameAs: Object.values(site.socials).filter(Boolean),
 };
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

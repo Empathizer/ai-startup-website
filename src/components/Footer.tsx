@@ -1,7 +1,8 @@
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { cacheLife } from "next/cache";
-import { industries, nav, serviceMenu, site } from "@/lib/site";
+import { industries, nav, serviceMenu, site, whatsappLink } from "@/lib/site";
 
 export default async function Footer() {
   "use cache";
@@ -45,6 +46,11 @@ export default async function Footer() {
           <a href={`mailto:${site.email}`} className="hover:text-white">
             {site.email}
           </a>
+          <a href={whatsappLink()} target="_blank" rel="noopener" className="mt-2 flex items-center gap-2 hover:text-white">
+            <WhatsAppIcon size={16} className="text-[#25D366]" />
+            {site.whatsapp.display}
+            <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+          </a>
           <p className="mt-2">{site.location}</p>
           {socials.length > 0 && (
             <div className="mt-2 flex gap-3">
@@ -57,7 +63,7 @@ export default async function Footer() {
           )}
         </div>
       </div>
-      <p className="border-t border-white/10 py-6 text-center text-xs text-white/70">
+      <p className="border-t border-white/10 pb-24 pt-6 sm:py-6 text-center text-xs text-white/70">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </footer>
