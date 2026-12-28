@@ -215,6 +215,46 @@ export const workDetails: Record<string, WorkDetail> = {
       ],
     },
   },
+  wahat: {
+    overview: [
+      "Wahat Al Hijaz Marble & Granite imports, exports and fabricates premium marble, granite and natural stone. Founded in 2017 with a fabrication unit in Sharjah, UAE, it has grown to a fully mechanised factory in Amghara, Kuwait. We built its website.",
+      "The site presents six stone collections, recent projects and the company's government certificates, and sends visitors straight to WhatsApp or an order request, backed by delivery in 24 to 48 hours.",
+    ],
+    facts: [
+      { label: "Type", value: "Company website" },
+      { label: "Industry", value: "Marble, granite & natural stone" },
+      { label: "Region", value: "Sharjah, UAE and Kuwait" },
+      { label: "Platform", value: "Web" },
+    ],
+    features: [
+      { title: "Stone collection", body: "Pages for marble, granite, travertine, ceramic, quartz and mosaic, each with its own look and uses." },
+      { title: "Recent projects", body: "A projects slider with villas, a corporate lobby, a heritage mansion, a modern kitchen and more." },
+      { title: "Trust and certificates", body: "The company story, its CEO and founder, and its Industrial Register Certificate and company documents." },
+      { title: "Language switcher", body: "A language menu in the header for visitors across the region." },
+      { title: "WhatsApp and orders", body: "WhatsApp buttons, \"Get Started\" and \"Order Now\" calls to action on every page." },
+      { title: "Blog and contact", body: "A blog, the Sharjah address, phone, email, business hours and social links." },
+    ],
+  },
+  marblepk: {
+    overview: [
+      "Marble Pk, \"The House of Stone-tists\", is a natural marble and interior design company in Pakistan, working in Lahore, Islamabad and Karachi. We built its website and online shop, which shows the full range of marble work and turns visitors into enquiries.",
+      "Customers can browse well over a thousand designs by category, from stairs and fireplaces to mosaic art and bathroom vanities, read design articles, and order or ask for a quote.",
+    ],
+    facts: [
+      { label: "Type", value: "Ecommerce website" },
+      { label: "Industry", value: "Marble, stone & interiors" },
+      { label: "Region", value: "Lahore, Islamabad & Karachi, Pakistan" },
+      { label: "Platform", value: "Web" },
+    ],
+    features: [
+      { title: "Product catalogue", body: "Eight categories: stairs and steps, wall claddings, materials and colours, mosaic art, floors, fireplaces, CNC and handicrafts, and vanity tops and sinks." },
+      { title: "Online shop", body: "Product pages with ratings, sale prices in rupees and add to cart." },
+      { title: "Product search", body: "A search bar in the header to find any design quickly." },
+      { title: "Design articles", body: "A blog on marble trends and ideas, such as staircase designs, floor patterns and fireplaces." },
+      { title: "Projects showcase", body: "A projects section with the company's finished work." },
+      { title: "Quick contact", body: "Phone number, WhatsApp, Facebook and YouTube links on every page." },
+    ],
+  },
   kingsmen: {
     overview: [
       "Kingsmen Tailor is a growing bespoke tailor in Johannesburg, South Africa. We built its website, which shows the brand's work and makes it easy to book a fitting.",

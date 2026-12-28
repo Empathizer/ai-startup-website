@@ -42,7 +42,7 @@ export default function ServiceImages({ slides }: { slides: Slide[] }) {
 
   const current = slides[active];
   return (
-    <figure className="relative mt-10 hidden aspect-[16/10] max-h-[calc(100vh-35rem)] min-h-[180px] w-full overflow-hidden rounded-2xl bg-navy shadow-lg shadow-navy/20 min-[769px]:block">
+    <figure className="relative mt-10 hidden aspect-[4/5] max-h-[calc(100vh-27rem)] min-h-[220px] w-full overflow-hidden rounded-2xl bg-navy shadow-lg shadow-navy/20 min-[769px]:block">
       {slides.map((s, i) => (
         <Image
           key={s.id}
