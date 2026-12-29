@@ -1,4 +1,4 @@
-import { seoText, seoTitle } from "@/lib/seo";
+import { seoTitle, seoDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, orgRef } from "@/lib/schema";
 import TechLogo from "@/components/TechLogo";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/ui";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!w) return {};
   return {
     title: seoTitle(`${w.title}: ${w.category}`),
-    description: seoText(w.summary),
+    description: seoDescription([w.summary, `${w.kind === "Product" ? "A product" : "A project"} by ${site.name}, a software house in Lahore.`, `${w.category}.`]),
     alternates: { canonical: `/work/${w.id}` },
   };
 }
@@ -92,7 +93,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const [lead, ...rest] = detail.overview;
   const [first, ...features] = detail.features;
 
-  const org = { "@type": "Organization", name: site.name, url: site.url };
+  const org = orgRef;
   const schema = {
     "@context": "https://schema.org",
     "@type": w.kind === "Product" ? "SoftwareApplication" : "CreativeWork",
@@ -106,6 +107,7 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   return (
     <>
       <JsonLd data={schema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Our work", path: "/#work" }, { name: w.title, path: `/work/${w.id}` }])} />
 
       {/* ── Hero: text on the left, tilted screenshot on the right ───────────────── */}
       <section className="hero relative overflow-hidden">

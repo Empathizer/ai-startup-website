@@ -13,31 +13,25 @@ export const site = {
   // The live address, used for Google (canonical links), the sitemap and link previews.
   // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
-  email: "hello@programmersfleet.com", // TODO: replace with your real email
-  // WhatsApp: shown in the footer, on the contact page and as the floating chat button
-  whatsapp: { display: "+92 337 3443398", number: "923373443398" },
-  location: "Pakistan", // TODO: city / country
-  keywords: [
-    "software house",
-    "bespoke software development",
-    "custom software development",
-    "application development",
-    "mobile app development",
-    "desktop application development",
-    "ecommerce development",
-    "UI/UX design",
-    "digital marketing",
-    "AI solutions",
-    "AI agents development",
-    "business automation",
-    "DevOps services",
-    "software support and maintenance",
-    "Programmers Fleet",
-  ],
+  email: "programmersfleet@gmail.com",
+  // Phone and WhatsApp share one number. `tel` is the dialable form, `whatsapp` the wa.me form.
+  phone: { display: "+92 337 044 3398", tel: "+923370443398", whatsapp: "923370443398" },
+  // Postal address, shown in the footer and on the contact page and sent to Google (LocalBusiness data).
+  address: {
+    street: "1 Floor, Plaza 48, Hassan Commercial, Gate 4, Al Rehman Garden Phase 2",
+    city: "Lahore",
+    postalCode: "54000",
+    country: "Pakistan",
+    countryCode: "PK",
+  },
+  // Square logo for Google and structured data (served from src/app/icon.png).
+  logo: "/icon.png",
   socials: {
-    linkedin: "", // e.g. https://www.linkedin.com/company/programmers-fleet
-    x: "", // e.g. https://x.com/programmersfleet
-    github: "",
+    linkedin: "https://www.linkedin.com/company/programmers-fleet/",
+    facebook: "https://www.facebook.com/profile.php?id=61597854104072",
+    instagram: "https://www.instagram.com/programmersfleet/",
+    x: "https://x.com/programersfleet",
+    youtube: "https://www.youtube.com/@ProgrammersFleet",
   },
 };
 
@@ -274,7 +268,10 @@ export const industries = [
   { id: "startups-enterprises", icon: "rocket" as const, title: "Startups & Enterprises", body: "From founders building an MVP to established companies, agencies, professional firms and nonprofits modernizing how they work." },
 ];
 
-/** A WhatsApp chat link to the company number, with an optional ready-made first message. */
+/** One-line postal address, e.g. for the footer. */
+export const fullAddress = `${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}`;
+
+/** WhatsApp chat link to the company number, with a ready-made first message. */
 export function whatsappLink(text = `Hi ${site.name}, I'd like to discuss a project.`) {
-  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${site.phone.whatsapp}?text=${encodeURIComponent(text)}`;
 }

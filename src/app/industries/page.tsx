@@ -9,7 +9,7 @@ import { industries, serviceMenu } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
-  description: "Software, apps, ecommerce and AI for healthcare, finance, retail, education, manufacturing, logistics, real estate, hospitality and startups.",
+  description: "Custom software, apps, ecommerce and AI for healthcare, finance, retail, education, manufacturing, logistics, real estate, hospitality and startups.",
   alternates: { canonical: "/industries" },
 };
 

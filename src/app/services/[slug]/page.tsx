@@ -1,9 +1,10 @@
-import { seoText } from "@/lib/seo";
+import { seoDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, orgRef } from "@/lib/schema";
 import ServiceIcon from "@/components/ServiceIcon";
 import TechLogo from "@/components/TechLogo";
 import { EffortBar, TimelineChart } from "@/components/charts";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!found) return {};
   return {
     title: found.service.title,
-    description: seoText(found.service.body),
+    description: seoDescription([found.service.body, found.detail.tagline, `Free consultation with ${site.name}, Lahore.`, "Fixed price or a dedicated team."]),
     alternates: { canonical: `/services/${found.service.id}` },
   };
 }
@@ -45,7 +46,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     "@type": "Service",
     name: service.title,
     description: service.body,
-    provider: { "@type": "Organization", name: site.name, url: site.url },
+    provider: orgRef,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: service.title,
@@ -61,6 +62,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.id}` }])} />
       <JsonLd data={faqSchema} />
       <PageHero
         eyebrow="Service"

@@ -9,10 +9,13 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  useSyncExternalStore,
 } from "react";
 import { siApple, siGoogleplay } from "simple-icons";
 import WorkCover from "@/components/WorkCover";
 import type { WorkItem } from "@/lib/site";
+
+const noopSubscribe = () => () => {};
 
 export type WorkCard = WorkItem & { photo: string | null; page: string | null; steps: string[] };
 
@@ -24,7 +27,7 @@ function Card({ w, i, clone = false }: { w: WorkCard; i: number; clone?: boolean
         {w.photo ? (
           <Image
             src={w.photo}
-            alt={w.title}
+            alt={`${w.title} screenshot`}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -155,7 +158,10 @@ export default function WorkTabs({
   const items = tabs[current]?.items ?? [];
   // The cards are rendered more than once so the slider can run on endlessly to the right:
   // once it reaches the first copy it jumps back by exactly one set, which looks identical.
-  const copies = items.length >= 4 ? 2 : 3;
+  // The server HTML gets one copy only, so search engines read each project once; the loop copies
+  // (hidden from screen readers) are added in the browser.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const copies = hydrated ? (items.length >= 4 ? 2 : 3) : 1;
 
   // width of one full set of cards (distance from a card to the same card in the next copy)
   const setWidth = useCallback(() => {

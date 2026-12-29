@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${site.name}, a software house building bespoke software, applications, ecommerce and AI solutions.`,
+  description: `${site.name} is a software house in Lahore, Pakistan, building bespoke software, web and mobile apps, ecommerce stores and AI agents for businesses.`,
   alternates: { canonical: "/about" },
 };
 

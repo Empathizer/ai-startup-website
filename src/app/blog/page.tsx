@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: `Articles from ${site.name} on building software, apps, ecommerce and AI: planning, costs, security and what we learn on real projects.`,
+  description: `Articles from ${site.name} on building software, apps, ecommerce and AI: planning, costs, engagement models, security and lessons from real projects.`,
   alternates: { canonical: "/blog" },
 };
 

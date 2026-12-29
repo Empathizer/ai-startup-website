@@ -1,16 +1,17 @@
-import { seoText, seoTitle } from "@/lib/seo";
+import { seoTitle, seoDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import ServiceIcon from "@/components/ServiceIcon";
 import { RangeChart } from "@/components/charts";
 import { HubDiagram } from "@/components/diagrams";
 import { Counter, Reveal } from "@/components/motion";
 import { DataTable, Faqs, PageHero, SectionHeading } from "@/components/ui";
 import { industryDetails } from "@/lib/details";
-import { industries, serviceMenu } from "@/lib/site";
+import { industries, serviceMenu, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.id }));
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   if (!found) return {};
   return {
     title: seoTitle(`${found.industry.title} Software Development`),
-    description: seoText(`${found.detail.tagline} ${found.industry.body}`),
+    description: seoDescription([found.detail.tagline, found.industry.body, `Custom software, apps and AI by ${site.name}, Lahore.`]),
     alternates: { canonical: `/industries/${found.industry.id}` },
   };
 }
@@ -48,6 +49,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   return (
     <>
       <JsonLd data={schema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }, { name: industry.title, path: `/industries/${industry.id}` }])} />
       <PageHero
         eyebrow="Industry"
         title={industry.title}

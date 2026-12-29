@@ -47,7 +47,8 @@ export default function ServiceImages({ slides }: { slides: Slide[] }) {
         <Image
           key={s.id}
           src={s.src}
-          alt={i === active ? s.alt : ""}
+          // every picture has alt text; the ones not on show are hidden from screen readers
+          alt={s.alt}
           aria-hidden={i !== active}
           fill
           sizes="420px"

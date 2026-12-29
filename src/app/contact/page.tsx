@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { site, whatsappLink } from "@/lib/site";
-import { WhatsAppIcon } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Get in touch with ${site.name} to discuss your software project. Free consultation.`,
+  description: `Contact ${site.name} in Lahore by phone, WhatsApp or email to discuss your software, app, ecommerce or AI project. Free consultation, reply within a day.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -21,22 +20,30 @@ export default function ContactPage() {
       </section>
       <section>
         <div className="mx-auto max-w-2xl px-6 pt-12">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener"
-            className="group mb-8 flex items-center gap-4 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/[0.06] p-5 transition-colors hover:border-[#25D366] sm:p-6"
-          >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
-              <WhatsAppIcon size={26} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold text-navy">Prefer WhatsApp? Chat with us</span>
-              <span className="block text-muted">{site.whatsapp.display} · usually the fastest way to reach us</span>
-            </span>
-            <span aria-hidden="true" className="text-xl text-navy transition-transform group-hover:translate-x-1">→</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          {/* Contact details: same order and format as the footer */}
+          <h2 className="sr-only">Contact details</h2>
+          <address className="mb-8 grid gap-4 not-italic sm:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">Office</p>
+              <p className="mt-1 text-navy">
+                {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
+              </p>
+            </div>
+            <a href={`tel:${site.phone.tel}`} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Phone</span>
+              <span className="mt-1 block font-medium text-navy">{site.phone.display}</span>
+            </a>
+            <a href={whatsappLink()} target="_blank" rel="noopener" className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">WhatsApp</span>
+              <span className="mt-1 block font-medium text-navy">{site.phone.display}</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href={`mailto:${site.email}`} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue sm:col-span-2">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Email</span>
+              <span className="mt-1 block font-medium text-navy">{site.email}</span>
+            </a>
+          </address>
+          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-navy">Send us a message</h2>
           {/* This form opens the visitor's email app. To receive submissions directly,
               connect a form service (e.g. Formspree) or add a Next.js Server Action. */}
           <form action={`mailto:${site.email}`} method="post" encType="text/plain" className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">

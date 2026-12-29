@@ -13,11 +13,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...serviceMenu.map((s) => ({ href: `/services/${s.id}`, priority: 0.7 })),
     ...industries.map((i) => ({ href: `/industries/${i.id}`, priority: 0.7 })),
     ...workEntries.map((w) => ({ href: `/work/${w.id}`, priority: 0.6 })),
-    ...getPosts().map((p) => ({ href: `/blog/${p.slug}`, priority: 0.6 })),
+    ...getPosts().map((p) => ({ href: `/blog/${p.slug}`, priority: 0.6, date: p.date })),
   ];
-  return [...pages, ...details].map((p) => ({
+  // New services, industries, projects and posts are picked up from their data files automatically.
+  // Blog posts carry their own publish date; other pages use the date of the build that published them.
+  const built = new Date();
+  return [...pages, ...details].map((p: { href: string; priority: number; date?: string }) => ({
     url: `${site.url}${p.href === "/" ? "" : p.href}`,
-    lastModified: new Date(),
+    lastModified: p.date ? new Date(p.date) : built,
     changeFrequency: "monthly" as const,
     priority: p.priority,
   }));

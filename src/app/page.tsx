@@ -1,6 +1,9 @@
 import ServiceImages from "@/components/ServiceImages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
+import JsonLd from "@/components/JsonLd";
+import Testimonials from "@/components/Testimonials";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import IndustriesDial from "@/components/IndustriesDial";
 import PostCard from "@/components/PostCard";
 import ServiceIcon from "@/components/ServiceIcon";
@@ -37,6 +40,8 @@ const serviceShotAlt: Record<string, string> = {
 export default function Home() {
   return (
     <>
+      <JsonLd data={organizationSchema()} />
+      <JsonLd data={websiteSchema()} />
       {/* Hero: plain navy, headline on the left, real recent projects on the right */}
       <section className="hero relative overflow-hidden" style={{ background: "var(--navy)" }}>
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-36 sm:pt-44 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
@@ -136,7 +141,7 @@ export default function Home() {
                 View all services
               </Link>
               <ServiceImages
-                slides={serviceMenu.map((s) => ({ id: s.id, title: s.title, src: `/services/${s.id}.jpg`, alt: serviceShotAlt[s.id] ?? "" }))}
+                slides={serviceMenu.map((s) => ({ id: s.id, title: s.title, src: `/services/${s.id}.jpg`, alt: serviceShotAlt[s.id] ? `${s.title}: ${serviceShotAlt[s.id]}` : s.title }))}
               />
             </div>
           </div>
@@ -222,6 +227,9 @@ export default function Home() {
           <Work />
         </div>
       </section>
+
+      {/* hidden until src/content/testimonials.ts has real entries */}
+      <Testimonials />
 
       <LatestPosts />
 

@@ -17,6 +17,8 @@ export type Post = {
   date: string;
   excerpt: string;
   category?: string;
+  // shorter title for Google (under 60 characters), when the main title is longer
+  seoTitle?: string;
   art?: "rings" | "beams" | "prism" | "orbs";
   cover?: string;
   content: string;
@@ -26,6 +28,7 @@ export const posts: Post[] = [
   {
     slug: "fixed-price-dedicated-team-or-time-and-materials",
     title: "Fixed price, dedicated team or time & materials: how to choose",
+    seoTitle: "Fixed price, dedicated team or T&M: how to choose",
     date: "2026-12-12",
     category: "Engagement models",
     art: "orbs",
@@ -129,6 +132,7 @@ If you have an idea and want help deciding what goes into the first version, [ge
   {
     slug: "keeping-software-secure-after-launch",
     title: "Keeping your software secure after launch: a practical checklist",
+    seoTitle: "Software security after launch: a practical checklist",
     date: "2026-12-26",
     category: "Security",
     art: "rings",

@@ -1,10 +1,11 @@
-import { seoText, seoTitle } from "@/lib/seo";
+import { seoTitle, seoDescription } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, orgRef } from "@/lib/schema";
 import Markdown from "@/components/Markdown";
 import PostCard, { formatDate } from "@/components/PostCard";
 import { getPost, getPosts } from "@/lib/blog";
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = getPost((await params).slug);
   if (!post) return { title: "Article not found" };
   return {
-    title: seoTitle(post.title),
-    description: seoText(post.excerpt),
+    title: seoTitle(post.seoTitle ?? post.title),
+    description: seoDescription([post.excerpt, `${post.category ?? "An article"} from the ${site.name} blog.`]),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date, ...(post.cover ? { images: [post.cover] } : {}) },
   };
@@ -42,12 +43,16 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           headline: post.title,
           description: post.excerpt,
           datePublished: post.date,
-          ...(post.cover ? { image: `${site.url}${post.cover}` } : {}),
-          author: { "@type": "Organization", name: site.name, url: site.url },
-          publisher: { "@type": "Organization", name: site.name, url: site.url },
+          dateModified: post.date,
+          // the cover photo if the post has one, otherwise its generated share image (1200×630)
+          image: post.cover ? `${site.url}${post.cover}` : `${site.url}/blog/${post.slug}/opengraph-image`,
+          ...(post.category ? { articleSection: post.category } : {}),
+          author: orgRef,
+          publisher: { ...orgRef, logo: { "@type": "ImageObject", url: `${site.url}${site.logo}` } },
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,
         }}
       />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
       <section className="hero">
         <div className="mx-auto max-w-3xl px-6 pb-14 pt-36 sm:pt-44">
           <nav aria-label="Breadcrumb" className="text-sm text-white/70">

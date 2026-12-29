@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
 export type DialIndustry = {
   id: string;
@@ -23,10 +23,23 @@ const VISIBLE = 5; // ticks shown above and below the active one
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
+// Which of the three layouts fits this screen. The server (and Google's first read of the HTML)
+// gets null: only the plain list is filled in, so the industries appear once in the page text.
+// In the browser the matching layout is filled in and the others stay empty.
+type Layout = "pinned" | "stacked" | "plain";
+function subscribeLayout(cb: () => void) {
+  const queries = [window.matchMedia(PINNED), window.matchMedia(STACKED)];
+  queries.forEach((q) => q.addEventListener("change", cb));
+  return () => queries.forEach((q) => q.removeEventListener("change", cb));
+}
+const currentLayout = (): Layout =>
+  window.matchMedia(PINNED).matches ? "pinned" : window.matchMedia(STACKED).matches ? "stacked" : "plain";
+const serverLayout = (): Layout | null => null;
+
 /** Industry photo, or a blue-to-navy gradient while the file is missing. */
 function IndustryPhoto({ item, sizes, priority = false }: { item: DialIndustry; sizes: string; priority?: boolean }) {
   return item.photo ? (
-    <Image src={item.photo} alt={item.title} fill sizes={sizes} priority={priority} className="object-cover" />
+    <Image src={item.photo} alt={`${item.title} industry`} fill sizes={sizes} priority={priority} className="object-cover" />
   ) : (
     <div className="absolute inset-0 bg-gradient-to-br from-blue to-navy" role="img" aria-label={item.title} />
   );
@@ -117,6 +130,7 @@ function Card({
 export default function IndustriesDialClient({ items, intro }: { items: DialIndustry[]; intro: string }) {
   const n = items.length;
   const [active, setActive] = useState(0);
+  const layout = useSyncExternalStore<Layout | null>(subscribeLayout, currentLayout, serverLayout);
   const sectionRef = useRef<HTMLElement>(null); // desktop dial
   const trackRef = useRef<HTMLElement>(null); // phones: straight track
 
@@ -185,11 +199,12 @@ export default function IndustriesDialClient({ items, intro }: { items: DialIndu
       {/* Desktop: pinned stage with the dial. Outer height = 100vh + 70vh per industry. */}
       <section
         ref={sectionRef}
-        aria-label="Industries we serve"
-        className="relative hidden bg-navy pinned:block"
+        aria-label={layout === "pinned" ? "Industries we serve" : undefined}
+        className="ind-pinned relative hidden bg-navy pinned:block"
         style={{ height: `calc(100vh + ${n * 70}vh)` }}
       >
         {/* pt clears the sticky site header (about 4.3rem tall) so it never covers the content */}
+        {layout === "pinned" && (
         <div className="sticky top-0 h-screen overflow-x-clip pt-[4.5rem]">
           <div className="mx-auto grid h-full max-w-6xl grid-cols-[minmax(0,1fr)_10rem_minmax(0,1fr)] items-center gap-6 px-6">
             {/* Left: heading, intro, crossfading photos */}
@@ -241,16 +256,18 @@ export default function IndustriesDialClient({ items, intro }: { items: DialIndu
             </div>
           </div>
         </div>
+        )}
       </section>
 
       {/* Phones and tablets: pinned too, with a straight track of ticks that slides one industry per step */}
       <section
         ref={trackRef}
-        aria-label="Industries we serve"
-        className="relative hidden bg-navy stacked:block"
+        aria-label={layout === "stacked" ? "Industries we serve" : undefined}
+        className="ind-pinned relative hidden bg-navy stacked:block"
         style={{ height: `calc(100svh + ${n * 60}svh)` }}
       >
         {/* pt clears the sticky site header on phones (about 4.6rem tall) */}
+        {layout === "stacked" && (
         <div className="sticky top-0 mx-auto flex h-svh max-w-xl flex-col overflow-x-clip px-5 pb-5 pt-[5.5rem]">
           <h2 className="shrink-0 text-3xl font-semibold tracking-tight text-white">
             Industries <span className="text-orange">we serve</span>
@@ -303,10 +320,13 @@ export default function IndustriesDialClient({ items, intro }: { items: DialIndu
             ))}
           </div>
         </div>
+        )}
       </section>
 
       {/* Short screens (landscape phones and the like): a simple stacked list, photo above card */}
-      <section aria-label="Industries we serve" className="bg-navy py-20 pinned:hidden stacked:hidden">
+      {/* Also the copy in the server HTML (see Layout above), and the one shown without JavaScript */}
+      <section aria-label={layout === null || layout === "plain" ? "Industries we serve" : undefined} className="ind-plain bg-navy py-20 pinned:hidden stacked:hidden">
+        {(layout === null || layout === "plain") && (
         <div className="mx-auto max-w-6xl px-6">
           {heading}
           <p className="mt-4 max-w-xl leading-relaxed text-soft">{intro}</p>
@@ -321,6 +341,7 @@ export default function IndustriesDialClient({ items, intro }: { items: DialIndu
             ))}
           </ol>
         </div>
+        )}
       </section>
     </>
   );
