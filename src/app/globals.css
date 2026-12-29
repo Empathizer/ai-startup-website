@@ -40,6 +40,7 @@
   --color-soft: var(--soft);
   --font-sans: var(--font-lato);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-figtree);
 }
 
 html { scroll-behavior: smooth; }
@@ -346,3 +347,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-in { animation: none; }
 }
+
+/* Home hero ring artwork: a very slow turn */
+.hero-lines-spin { animation: spin 90s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-lines-spin { animation: none; } }
+
+/* Home hero slider: slow zoom on the photo; the slide's text rises in */
+.hero-zoom { animation: hero-zoom 9s ease-out both; }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-slide-in > * { animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-slide-in > :nth-child(2) { animation-delay: 80ms; }
+.hero-slide-in > :nth-child(3) { animation-delay: 160ms; }
+.hero-slide-in > :nth-child(4) { animation-delay: 240ms; }
+/* hero slider timer: the side line (and the phone dot) fills once per slide */
+.hero-fill { animation: hero-fill linear both; }
+.hero-fill-x { animation: hero-fill-x linear both; }
+@keyframes hero-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hero-fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-zoom, .hero-slide-in > *, .hero-fill, .hero-fill-x { animation: none; } }

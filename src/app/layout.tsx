@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Lato } from "next/font/google";
+import { Figtree, Geist_Mono, Lato } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,12 +7,14 @@ import { site } from "@/lib/site";
 
 // Lato only comes in these weights; Tailwind's medium (500) shows as 400 and semibold (600) as 700.
 const lato = Lato({ variable: "--font-lato", subsets: ["latin"], weight: ["300", "400", "700", "900"] });
+// Clean geometric font for the home hero headline (class `font-display`).
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], weight: ["600", "700", "800"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Custom software, apps, ecommerce & AI`,
+    default: `${site.name} | AI, custom software, apps & ecommerce`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${lato.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${lato.variable} ${figtree.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         {/* Without JavaScript, show everything that would otherwise fade in on scroll */}
         <noscript>

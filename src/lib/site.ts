@@ -7,9 +7,9 @@ import type { IconName } from "@/components/ServiceIcon";
 
 export const site = {
   name: "Programmers Fleet",
-  tagline: "Custom software, apps, ecommerce and AI, built to last",
+  tagline: "AI, custom software, apps and ecommerce, built to last",
   description:
-    "Software house that designs, builds and maintains bespoke software, web and mobile apps, ecommerce stores and AI agents, with DevOps and ongoing support.",
+    "Software house that designs, builds and maintains AI agents, bespoke software, web and mobile apps and ecommerce stores, with DevOps and ongoing support.",
   // The live address, used for Google (canonical links), the sitemap and link previews.
   // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
@@ -62,6 +62,21 @@ type MenuGroup = {
 export const serviceMenu: MenuGroup[] = [
   {
     column: 1,
+    id: "ai-services",
+    icon: "ai",
+    title: "AI Services",
+    body: "AI agents, automation, chatbots and LLM-powered features, from first strategy to working systems connected to your data.",
+    href: "/services/ai-services",
+    items: [
+      { label: "AI Readiness & Adoption", href: "/services/ai-services#ai-readiness-and-adoption" },
+      { label: "GenAI & LLM Apps", href: "/services/ai-services#genai-and-llm-apps" },
+      { label: "AI Agents", href: "/services/ai-services#ai-agents" },
+      { label: "AI Automation", href: "/services/ai-services#ai-automation" },
+      { label: "AI Solutions", href: "/services/ai-services#ai-solutions" },
+    ],
+  },
+  {
+    column: 1,
     id: "bespoke-software",
     icon: "bespoke",
     title: "Bespoke Software Development",
@@ -88,7 +103,7 @@ export const serviceMenu: MenuGroup[] = [
     ],
   },
   {
-    column: 1,
+    column: 2,
     id: "cybersecurity",
     icon: "security",
     title: "Cybersecurity",
@@ -97,28 +112,13 @@ export const serviceMenu: MenuGroup[] = [
     items: [],
   },
   {
-    column: 1,
+    column: 2,
     id: "innovation-lab",
     icon: "innovation",
     title: "Innovation Lab",
     body: "Fast prototypes and proofs of concept with new technology, so you can test an idea before investing in it.",
     href: "/services/innovation-lab",
     items: [],
-  },
-  {
-    column: 2,
-    id: "ai-services",
-    icon: "ai",
-    title: "AI Services",
-    body: "AI agents, automation, chatbots and LLM-powered features, from first strategy to working systems connected to your data.",
-    href: "/services/ai-services",
-    items: [
-      { label: "AI Readiness & Adoption", href: "/services/ai-services#ai-readiness-and-adoption" },
-      { label: "GenAI & LLM Apps", href: "/services/ai-services#genai-and-llm-apps" },
-      { label: "AI Agents", href: "/services/ai-services#ai-agents" },
-      { label: "AI Automation", href: "/services/ai-services#ai-automation" },
-      { label: "AI Solutions", href: "/services/ai-services#ai-solutions" },
-    ],
   },
   {
     column: 2,
@@ -235,7 +235,7 @@ export const featuredOrder = [
 export const faqs = [
   {
     q: "What does Programmers Fleet do?",
-    a: "We are a software house. We build bespoke software, web, mobile and desktop applications, ecommerce stores, AI solutions and AI agents, and business automation. We also provide DevOps, professional services, and support and maintenance after launch.",
+    a: "We are a software house. We build AI solutions, AI agents and business automation, bespoke software, web, mobile and desktop applications, and ecommerce stores. We also provide DevOps, professional services, and support and maintenance after launch.",
   },
   {
     q: "How long does a project take?",

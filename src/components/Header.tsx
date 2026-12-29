@@ -58,7 +58,7 @@ function Dropdown({ href, label, children }: { href: string; label: string; chil
 
 const servicesPanel = (
   <>
-    <Feature href="/services" title="Software, apps and AI built around your business" icon="m8 8-4 4 4 4m8-8 4 4-4 4m-6 3 4-14" />
+    <Feature href="/services" title="AI, software and apps built around your business" icon="m8 8-4 4 4 4m8-8 4 4-4 4m-6 3 4-14" />
     <div className="grid gap-x-10 gap-y-8 md:grid-cols-3">
       {([1, 2, 3] as const).map((col) => serviceMenu.filter((g) => g.column === col)).map((column, i) => (
         <div key={i} className="flex flex-col gap-7">
@@ -163,9 +163,11 @@ export default function Header() {
   return (
     <HeaderShell>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
-        <Link href="/" className="hdr-ink flex shrink-0 items-center text-navy">
+        {/* a plain link, so clicking the logo always reloads the home page (even when already on it) */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="hdr-ink flex shrink-0 items-center text-navy">
           <Logo className="h-12 w-auto sm:h-14" title={site.name} />
-        </Link>
+        </a>
         <nav aria-label="Main" className="flex items-center gap-1 text-sm">
           {nav.slice(1).map((item) =>
             item.href in menus ? (

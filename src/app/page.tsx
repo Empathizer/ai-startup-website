@@ -1,3 +1,4 @@
+import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
 import ServiceImages from "@/components/ServiceImages";
 import Link from "next/link";
 import CTA from "@/components/CTA";
@@ -9,20 +10,104 @@ import PostCard from "@/components/PostCard";
 import ServiceIcon from "@/components/ServiceIcon";
 import Work from "@/components/Work";
 import { AgileFlow } from "@/components/diagrams";
-import { Counter, Reveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { SectionHeading, TechMarquee } from "@/components/ui";
 import { getPosts } from "@/lib/blog";
 import { serviceDetails, technologies } from "@/lib/details";
-import { agile, featuredOrder, industries, products, projects, serviceMenu, site } from "@/lib/site";
-import { workDetails } from "@/lib/work";
+import { agile, serviceMenu } from "@/lib/site";
 
-// The newest strong projects, listed in the hero (only ones with a detail page).
-const shipped = featuredOrder
-  .map((id) => [...projects, ...products].find((w) => w.id === id))
-  .filter((w): w is NonNullable<typeof w> => Boolean(w && workDetails[w.id]))
-  .slice(0, 5);
-
-const subServiceCount = serviceMenu.reduce((n, s) => n + Math.max(1, s.items.length), 0);
+// Home hero slides. The first uses the ring artwork; the rest use photos of people at work in /public/hero
+// (free Unsplash photos; sources in public/hero/CREDITS.md).
+const heroSlides: HeroSlide[] = [
+  {
+    id: "intro",
+    label: "Software house · Lahore",
+    title: "AI & Custom Software Engineering Partner",
+    points: ["AI Agents", "Bespoke Software", "Web & Mobile Apps", "Ecommerce"],
+    cta: { href: "/contact", label: "Let's connect", solid: true },
+  },
+  {
+    id: "ai-services",
+    label: "AI services",
+    title: "AI Agents & Automation That Work for Your Team",
+    text: "AI agents, chatbots and LLM-powered features, from first strategy to working systems connected to your data.",
+    image: "/hero/ai-services.jpg",
+    cta: { href: "/services/ai-services", label: "Learn more" },
+  },
+  {
+    id: "bespoke-software",
+    label: "Bespoke software",
+    title: "SaaS, ERP & CRM Built Around Your Business",
+    text: "Custom software designed around your exact processes, built and looked after by one team. You own all the code.",
+    image: "/hero/bespoke-software.jpg",
+    cta: { href: "/services/bespoke-software", label: "Learn more" },
+  },
+  {
+    id: "application-development",
+    label: "Application development",
+    title: "Web, Mobile & Cloud Apps People Enjoy Using",
+    text: "Fast, secure apps with the integrations your business needs, for the web, iOS and Android.",
+    image: "/hero/application-development-2.jpg",
+    cta: { href: "/services/application-development", label: "Learn more" },
+  },
+  {
+    id: "ecommerce-design",
+    label: "Ecommerce & design",
+    title: "Shopify & WordPress Stores That Sell",
+    text: "Online stores, digital strategy and UI/UX design that turn visitors into loyal customers.",
+    image: "/hero/ecommerce-design-4.jpg",
+    cta: { href: "/services/ecommerce-design", label: "Learn more" },
+  },
+  {
+    id: "cloud-devops",
+    label: "Cloud & DevOps",
+    title: "Cloud & DevOps for Faster, Safer Releases",
+    text: "Cloud migration, CI/CD pipelines, managed hosting and infrastructure setup, with less downtime.",
+    image: "/hero/cloud-devops.jpg",
+    cta: { href: "/services/cloud-devops", label: "Learn more" },
+  },
+  {
+    id: "cybersecurity",
+    label: "Cybersecurity",
+    title: "Security That Keeps Your Software & Data Safe",
+    text: "Security reviews, penetration testing, secure cloud setup and monitoring.",
+    image: "/hero/cybersecurity-3.jpg",
+    cta: { href: "/services/cybersecurity", label: "Learn more" },
+  },
+  // Platforms we build on. We are not official partners, so no "partner" wording or logos.
+  {
+    id: "microsoft",
+    label: "Microsoft",
+    title: "Apps & Cloud on Microsoft Azure and 365",
+    text: "Azure hosting, .NET apps, Microsoft 365 and Teams integrations, and Power BI reports.",
+    image: "/hero/microsoft.jpg",
+    cta: { href: "/services/cloud-devops", label: "Learn more" },
+  },
+  {
+    id: "aws",
+    label: "AWS",
+    title: "Build, Move & Scale on Amazon Web Services",
+    text: "AWS setup, cloud migration, serverless apps and cost-aware infrastructure.",
+    image: "/hero/aws.jpg",
+    cta: { href: "/services/cloud-devops", label: "Learn more" },
+  },
+  {
+    id: "salesforce",
+    label: "Salesforce",
+    title: "Salesforce Setup & Custom CRM Work",
+    text: "Salesforce configuration, custom objects and flows, and links to your other systems.",
+    image: "/hero/salesforce.jpg",
+    cta: { href: "/services/bespoke-software", label: "Learn more" },
+  },
+  {
+    id: "oracle",
+    label: "Oracle",
+    title: "Oracle Databases, ERP & Integrations",
+    text: "Oracle database work, ERP integrations, data migration and reporting.",
+    image: "/hero/oracle.jpg",
+    cta: { href: "/services/bespoke-software", label: "Learn more" },
+  },
+];
 
 // Descriptions of the pictures shown beside the service cards (public/services/<id>.jpg).
 const serviceShotAlt: Record<string, string> = {
@@ -42,80 +127,8 @@ export default function Home() {
     <>
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
-      {/* Hero: plain navy, headline on the left, real recent projects on the right */}
-      <section className="hero relative overflow-hidden" style={{ background: "var(--navy)" }}>
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-16 pt-36 sm:pt-44 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-          <div className="hero-in">
-            <p className="text-sm font-semibold text-orange">{site.name} · Software house</p>
-            <h1 className="mt-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              We build software that{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                works
-                {/* hand-drawn underline that draws itself in */}
-                <svg className="hero-underline absolute -bottom-2 left-0 h-3 w-full text-orange" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 8 C 50 2, 120 2, 198 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-              </span>{" "}
-              for your business.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-              Custom software, web and mobile apps, ecommerce stores and AI, designed, built and looked after by one team. You own all the code.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-primary px-6 py-3">
-                Start your project
-              </Link>
-              <Link href="/services" className="rounded-lg border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-white/60">
-                Explore services
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-in [animation-delay:150ms]">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03]">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-                <p className="text-sm font-semibold text-white">Recently shipped</p>
-                <Link href="/#work" className="text-sm text-white/60 transition hover:text-white">
-                  All work →
-                </Link>
-              </div>
-              <ul>
-                {shipped.map((w, i) => (
-                  <li key={w.id} className="hero-row border-b border-white/10 last:border-b-0" style={{ animationDelay: `${300 + i * 90}ms` }}>
-                    <Link href={`/work/${w.id}`} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-white/[0.04]">
-                      <span>
-                        <span className="block font-semibold text-white">{w.title}</span>
-                        <span className="block text-sm text-white/55">{w.category}</span>
-                      </span>
-                      <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-orange" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative border-t border-white/10">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 px-6 sm:grid-cols-4">
-            {[
-              { label: "Service lines", value: serviceMenu.length, suffix: "" },
-              { label: "Specialist services", value: subServiceCount, suffix: "" },
-              { label: "Industries served", value: industries.length, suffix: "" },
-              { label: "Of the code is yours", value: 100, suffix: "%" },
-            ].map((s, i) => (
-              <div key={s.label} className={`flex flex-col-reverse py-7 ${i % 2 ? "border-l border-white/10 pl-6" : ""} ${i > 0 ? "sm:border-l sm:border-white/10 sm:pl-8" : ""}`}>
-                <dt className="mt-1 text-sm text-white/60">{s.label}</dt>
-                <dd className="text-3xl font-bold sm:text-4xl">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {/* Hero slider in the style of 10Pearls / Systems Ltd; AI comes first */}
+      <HeroSlider slides={heroSlides} />
 
       {/* Technologies strip */}
       <section className="border-b border-border bg-white py-10">
@@ -135,7 +148,7 @@ export default function Home() {
                 Our services
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-muted">
-                Bespoke software, applications, ecommerce, AI and AI agents, from the first idea to software your team and customers use every day.
+                AI agents and automation, bespoke software, applications and ecommerce, from the first idea to software your team and customers use every day.
               </p>
               <Link href="/services" className="btn-secondary mt-8 px-6 py-3">
                 View all services

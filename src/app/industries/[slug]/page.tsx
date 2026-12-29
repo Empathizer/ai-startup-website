@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   if (!found) return {};
   return {
     title: seoTitle(`${found.industry.title} Software Development`),
-    description: seoDescription([found.detail.tagline, found.industry.body, `Custom software, apps and AI by ${site.name}, Lahore.`]),
+    description: seoDescription([found.detail.tagline, found.industry.body, `AI, custom software and apps by ${site.name}, Lahore.`]),
     alternates: { canonical: `/industries/${found.industry.id}` },
   };
 }

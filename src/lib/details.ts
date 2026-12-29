@@ -120,6 +120,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { category: "Backend", items: ["Node.js", "Laravel", ".NET", "Python"] },
       { category: "Data", items: ["PostgreSQL", "MySQL", "Redis", "MongoDB"] },
       { category: "Infrastructure", items: ["AWS", "Azure", "Docker", "GitHub Actions"] },
+      { category: "Business platforms", items: ["Salesforce", "Oracle", "Microsoft 365", "Power BI"] },
     ],
     faqs: [
       { q: "Should I build custom software or buy an existing tool?", a: "If an existing tool covers 80% of your needs without workarounds, buy it. Build when your process is a competitive advantage, when licence costs grow with every user, or when you need several tools to talk to each other." },

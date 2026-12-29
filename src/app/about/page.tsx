@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${site.name} is a software house in Lahore, Pakistan, building bespoke software, web and mobile apps, ecommerce stores and AI agents for businesses.`,
+  description: `${site.name} is a software house in Lahore, Pakistan, building AI agents, bespoke software, web and mobile apps and ecommerce stores for businesses.`,
   alternates: { canonical: "/about" },
 };
 
@@ -23,8 +23,8 @@ export default function AboutPage() {
           {/* TODO: replace with your real story */}
           <p className="mt-6 text-lg leading-relaxed text-white/80">
             {site.name} is a software house founded by engineers with one goal: build software that
-            businesses can rely on. From bespoke software, apps and online stores to AI agents and
-            automation, our team moves together like a fleet to plan, build and ship quickly and reliably.
+            businesses can rely on. From AI agents and automation to bespoke software, apps and
+            online stores, our team moves together like a fleet to plan, build and ship quickly and reliably.
           </p>
         </div>
       </section>
