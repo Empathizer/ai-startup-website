@@ -18,7 +18,7 @@ export const site = {
   phone: { display: "+92 337 044 3398", tel: "+923370443398", whatsapp: "923370443398" },
   // Postal address, shown in the footer and on the contact page and sent to Google (LocalBusiness data).
   address: {
-    street: "1 Floor, Plaza 48, Hassan Commercial, Gate 4, Al Rehman Garden Phase 2",
+    street: "1st Floor, Plaza 48, Hassan Commercial, Gate 4, Al Rehman Garden Phase 2",
     city: "Lahore",
     postalCode: "54000",
     country: "Pakistan",

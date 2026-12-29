@@ -23,6 +23,7 @@ export function organizationSchema() {
     description: site.description,
     email: site.email,
     telephone: site.phone.tel,
+    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
