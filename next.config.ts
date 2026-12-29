@@ -28,8 +28,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Serve photos as AVIF where the browser supports it (smaller), otherwise WebP.
-  images: { formats: ["image/avif", "image/webp"] },
+  // Vercel's free plan ran out of image optimizations (402 Payment required), so images are served
+  // as-is. The files in /public are already sized and compressed.
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
