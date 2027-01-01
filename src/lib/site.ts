@@ -14,8 +14,8 @@ export const site = {
   // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
   email: "programmersfleet@gmail.com",
-  // Phone and WhatsApp share one number. `tel` is the dialable form, `whatsapp` the wa.me form.
-  phone: { display: "+92 337 044 3398", tel: "+923370443398", whatsapp: "923370443398" },
+  // `tel` is the dialable form.
+  phone: { display: "+92 337 044 3398", tel: "+923370443398" },
   // Postal address, shown in the footer and on the contact page and sent to Google (LocalBusiness data).
   address: {
     street: "1st Floor, Plaza 48, Hassan Commercial, Gate 4, Al Rehman Garden Phase 2",
@@ -270,8 +270,3 @@ export const industries = [
 
 /** One-line postal address, e.g. for the footer. */
 export const fullAddress = `${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}`;
-
-/** WhatsApp chat link to the company number, with a ready-made first message. */
-export function whatsappLink(text = `Hi ${site.name}, I'd like to discuss a project.`) {
-  return `https://wa.me/${site.phone.whatsapp}?text=${encodeURIComponent(text)}`;
-}

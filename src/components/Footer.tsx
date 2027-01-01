@@ -2,7 +2,7 @@ import { siFacebook, siGithub, siInstagram, siTiktok, siX, siYoutube } from "sim
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { cacheLife } from "next/cache";
-import { industries, nav, serviceMenu, site, whatsappLink } from "@/lib/site";
+import { industries, nav, serviceMenu, site } from "@/lib/site";
 
 // LinkedIn isn't in simple-icons, so its glyph is inlined here.
 const socialIcons: Record<string, string> = {
@@ -95,7 +95,7 @@ export default async function Footer() {
         </nav>
         <div className="text-sm text-white/80">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white">Contact</p>
-          {/* same order and format as the contact page: address, phone, WhatsApp, email */}
+          {/* same order and format as the contact page: address, phone, email */}
           <address className="flex flex-col gap-2 not-italic">
             <span>
               {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
@@ -103,10 +103,6 @@ export default async function Footer() {
             <a href={`tel:${site.phone.tel}`} className="hover:text-white">
               <span className="sr-only">Phone: </span>
               {site.phone.display}
-            </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener" className="hover:text-white">
-              WhatsApp {site.phone.display}
-              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href={`mailto:${site.email}`} className="hover:text-white">
               {site.email}
