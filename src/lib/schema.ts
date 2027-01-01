@@ -22,7 +22,6 @@ export function organizationSchema() {
     image: `${site.url}${site.logo}`,
     description: site.description,
     email: site.email,
-    telephone: site.phone.tel,
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -34,7 +33,6 @@ export function organizationSchema() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
-      telephone: site.phone.tel,
       email: site.email,
     },
     sameAs: Object.values(site.socials).filter(Boolean),

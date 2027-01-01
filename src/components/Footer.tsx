@@ -95,15 +95,11 @@ export default async function Footer() {
         </nav>
         <div className="text-sm text-white/80">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white">Contact</p>
-          {/* same order and format as the contact page: address, phone, email */}
+          {/* same order and format as the contact page: address, email */}
           <address className="flex flex-col gap-2 not-italic">
             <span>
               {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
             </span>
-            <a href={`tel:${site.phone.tel}`} className="hover:text-white">
-              <span className="sr-only">Phone: </span>
-              {site.phone.display}
-            </a>
             <a href={`mailto:${site.email}`} className="hover:text-white">
               {site.email}
             </a>

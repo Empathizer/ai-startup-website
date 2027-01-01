@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import HeaderShell from "@/components/HeaderShell";
 import Logo from "@/components/Logo";
+import MobileMenu from "@/components/MobileMenu";
 import { industries, nav, serviceMenu, site } from "@/lib/site";
 
 const linkClass = "hdr-ink rounded-md px-3 py-2 font-medium text-navy transition hover:text-blue";
@@ -113,51 +114,6 @@ const menus: Record<string, ReactNode> = {
   "/services": servicesPanel,
   "/industries": industriesPanel,
 };
-
-// Phones and small tablets: a menu button that opens every link, grouped like the desktop dropdowns.
-function MobileMenu() {
-  const group = "text-xs font-semibold uppercase tracking-wider text-muted";
-  return (
-    <details className="group/menu sm:hidden">
-      <summary className="hdr-ink hdr-line ml-2 grid h-10 w-10 cursor-pointer list-none place-items-center rounded-lg border border-border text-navy" aria-label="Menu">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 group-open/menu:hidden" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-        <svg viewBox="0 0 24 24" className="hidden h-5 w-5 group-open/menu:block" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </summary>
-      <div className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b border-border bg-white px-6 py-6 shadow-xl">
-        <p className={group}>Services</p>
-        <ul className="mt-3 grid gap-2">
-          {serviceMenu.map((s) => (
-            <li key={s.id}>
-              <Link href={s.href} className="block py-1 font-medium text-navy">{s.title}</Link>
-            </li>
-          ))}
-        </ul>
-        <p className={`${group} mt-6`}>Industries</p>
-        <ul className="mt-3 grid gap-2">
-          {industries.map((ind) => (
-            <li key={ind.id}>
-              <Link href={`/industries/${ind.id}`} className="block py-1 font-medium text-navy">{ind.title}</Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex gap-6 border-t border-border pt-5 font-medium text-navy">
-          {nav
-            .filter((n) => !(n.href in menus) && n.href !== "/")
-            .map((n) => (
-              <Link key={n.href} href={n.href}>{n.label}</Link>
-            ))}
-        </div>
-        <Link href="/contact" className="btn-primary mt-6 block py-3 text-center">
-          Get started
-        </Link>
-      </div>
-    </details>
-  );
-}
 
 export default function Header() {
   return (

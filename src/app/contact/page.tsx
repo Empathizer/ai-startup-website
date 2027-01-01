@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${site.name} in Lahore by phone or email to discuss your software, app, ecommerce or AI project. Free consultation, reply within a day.`,
+  description: `Contact ${site.name} in Lahore by email to discuss your software, app, ecommerce or AI project. Free consultation, reply within a day.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -29,11 +29,7 @@ export default function ContactPage() {
                 {site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}
               </p>
             </div>
-            <a href={`tel:${site.phone.tel}`} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue">
-              <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Phone</span>
-              <span className="mt-1 block font-medium text-navy">{site.phone.display}</span>
-            </a>
-            <a href={`mailto:${site.email}`} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue">
+            <a href={`mailto:${site.email}`} className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-blue sm:col-span-2">
               <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Email</span>
               <span className="mt-1 block font-medium text-navy">{site.email}</span>
             </a>

@@ -14,8 +14,6 @@ export const site = {
   // programmersfleet.com redirects to www, so www is the main address. NEXT_PUBLIC_SITE_URL overrides it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.programmersfleet.com",
   email: "programmersfleet@gmail.com",
-  // `tel` is the dialable form.
-  phone: { display: "+92 337 044 3398", tel: "+923370443398" },
   // Postal address, shown in the footer and on the contact page and sent to Google (LocalBusiness data).
   address: {
     street: "1st Floor, Plaza 48, Hassan Commercial, Gate 4, Al Rehman Garden Phase 2",

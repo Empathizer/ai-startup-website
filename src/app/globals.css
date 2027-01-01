@@ -313,14 +313,18 @@ body {
   border-bottom: 1px solid var(--border);
   transition: background-color 300ms, border-color 300ms, backdrop-filter 300ms;
 }
-.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) {
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has([data-menu-open])) {
   background: transparent;
   backdrop-filter: none;
   border-color: transparent;
 }
-.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) .hdr-ink { color: #fff; }
-.site-header.is-clear:not(:hover):not(:focus-within):not(:has(details[open])) .hdr-line { border-color: rgb(255 255 255 / 0.35); }
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has([data-menu-open])) .hdr-ink { color: #fff; }
+.site-header.is-clear:not(:hover):not(:focus-within):not(:has([data-menu-open])) .hdr-line { border-color: rgb(255 255 255 / 0.35); }
 .site-header .hdr-ink { transition: color 300ms; }
+.site-header:has([data-menu-open]) { background: #fff; }
+.mobile-menu { animation: mobile-menu-in 200ms ease-out both; }
+@keyframes mobile-menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-menu { animation: none; } }
 
 /* Phones: a straight row of ticks instead of the dial */
 .ind-htick { position: absolute; top: 50%; width: 3px; height: 12px; border-radius: 2px; background: var(--orange); transform: translate(-50%, -50%); transition-property: opacity, box-shadow; }
