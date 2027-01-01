@@ -208,7 +208,7 @@ export const projects: WorkItem[] = [
   { id: "ship-sense", title: "Supply Chain AI", category: "Logistics · Machine learning", summary: "Predicts whether an order will ship late from its shipping and order details, with a confidence score and an AI assistant.", href: "https://ship-sense.vercel.app" },
   { id: "legend-erp", title: "Legend Tailor ERP", category: "Desktop app · ERP", summary: "Offline-first desktop ERP for each tailoring branch: customers, made-to-measure bookings through manufacturing to delivery, expenses, profit reports, audit trail and A4 or thermal printing." },
   { id: "petwealth", title: "Petwealth", category: "Pet health · Ecommerce", summary: "Online store for at-home PCR health test kits for dogs and cats, with vet-reviewed results in 24–48 hours.", href: "https://petwealth.com" },
-  { id: "aima", title: "AIMA", category: "Ecommerce · Printing & signage", summary: "Online store for LED lighting, aluminium profiles, displays, printing machines and inks, with search, wishlist, order tracking and returns.", href: "https://aima-ecommerce.vercel.app" },
+  
   { id: "wahat", title: "Wahat Al Hijaz Marble", category: "Construction · Natural stone", summary: "Website for a marble and granite fabricator in Sharjah, UAE, with a factory in Kuwait: stone collections, recent projects, company certificates and WhatsApp orders.", href: "https://wahatalhijazmarble.com" },
   { id: "marblepk", title: "Marble Pk", category: "Ecommerce · Marble & interiors", summary: "Online catalogue and shop for a Pakistani natural-marble company: stairs, claddings, floors, fireplaces, mosaic art and vanity tops, with design articles and WhatsApp enquiries.", href: "https://marblepk.com" },
   { id: "field-book", title: "Cadastral Field Book", category: "Civil engineering · Surveying", summary: "Training simulator for recording cadastral survey measurements with RTK GPS and double-polar methods.", href: "https://field-book-alpha.vercel.app" },
@@ -227,7 +227,7 @@ export const products: WorkItem[] = [
 // Order of the "Projects" tab, which lists everything: the work most likely to impress clients comes first.
 export const featuredOrder = [
   "fleetxchange", "babahub", "geoaxis", "ship-sense", "ted-studio", "legend-erp", "visitor-ms",
-  "petwealth", "wahat", "aima", "marblepk", "vertumnus", "field-book", "legend", "kingsmen", "truesofts",
+  "petwealth", "wahat", "marblepk", "vertumnus", "field-book", "legend", "kingsmen", "truesofts",
 ];
 
 export const faqs = [

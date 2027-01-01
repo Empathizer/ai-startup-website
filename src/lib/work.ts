@@ -107,26 +107,7 @@ export const workDetails: Record<string, WorkDetail> = {
       { title: "WhatsApp support", body: "Customers can reach support straight from WhatsApp." },
     ],
   },
-  aima: {
-    overview: [
-      "AIMA sells LED lighting, aluminium profiles, promotional displays, printing machines, inks, sheets and printable media to businesses in Pakistan. We built its online store.",
-      "The catalogue is large and technical, so the store is organised around clear categories and a prominent search bar, with support always one tap away.",
-    ],
-    facts: [
-      { label: "Type", value: "Online store" },
-      { label: "Industry", value: "Printing, signage & display" },
-      { label: "Region", value: "Pakistan" },
-      { label: "Platform", value: "Web" },
-    ],
-    features: [
-      { title: "Category navigation", body: "Lighting & Electrical, Aluminium, Promotional Display, Machines, Glue, Inks, Sheets, Printable Media and Steel." },
-      { title: "Product search", body: "A large search bar for products and brands in the header." },
-      { title: "Customer accounts", body: "Account, wishlist and profile pages." },
-      { title: "Orders & returns", body: "Order tracking and returns pages linked from the top bar." },
-      { title: "Trolley", body: "A shopping cart (\"Trolley\") for building multi-item orders." },
-      { title: "Support", body: "A call-for-support number in the header, plus email and social links." },
-    ],
-  },
+  
   "field-book": {
     overview: [
       "Cadastral Field Book is a training simulator for cadastral (land boundary) surveying. It lets trainees record survey measurements using RTK GPS and double-polar methods, without being in the field.",
